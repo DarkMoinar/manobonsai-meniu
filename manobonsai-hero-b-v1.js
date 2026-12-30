@@ -28,7 +28,7 @@ function parts(d){var o={};try{new Intl.DateTimeFormat('en-GB',{timeZone:CFG.tz,
  return{y:o.year,m:o.month-1,d:o.day,h:(o.hour%24),mi:o.minute||0};}
 function tzOff(d){var p=parts(d);return Date.UTC(p.y,p.m,p.d,p.h,p.mi)-Math.floor(d.getTime()/60000)*60000;}
 /* ---- A/B ---- */
-function ab(){var v=ls('mbHeroAB');if(v!=='A2'&&v!=='B'){var r=(W.crypto&&W.crypto.getRandomValues)?W.crypto.getRandomValues(new Uint32Array(1))[0]/4294967296:Math.random();v=r<.5?'A2':'B';ls('mbHeroAB',v);}return v;}
+function ab(){var v=ls('mbHeroAB');if(v!=='A2'&&v!=='B'&&(W.__mbAB==='A2'||W.__mbAB==='B')){v=W.__mbAB;ls('mbHeroAB',v);}if(v!=='A2'&&v!=='B'){var r=(W.crypto&&W.crypto.getRandomValues)?W.crypto.getRandomValues(new Uint32Array(1))[0]/4294967296:Math.random();v=r<.5?'A2':'B';ls('mbHeroAB',v);}return v;}
 /* ---- GA4 (per svetainės gtag) ---- */
 /* įvykiai laukia, kol svetainės GA4 bus paruošta ir naudotojo savybė hero_variant jau nustatyta (kad ji būtų prie kiekvieno įvykio) */
 var ON=false,GQ=null;
@@ -143,8 +143,8 @@ return{Q:Q,C:C,CFG:CFG,ls:ls,ab:ab,track:track,ev:ev,occasion:occasion,promo:pro
 var cs=document.currentScript,attr=function(n){return cs?cs.getAttribute(n):null;},LIVE=attr('data-live')==='1',Q=MBH.Q,KEY='mbl-hero',hv='';
 try{if(Q.hero){if(Q.hero==='0')sessionStorage.removeItem(KEY);else sessionStorage.setItem(KEY,String(Q.hero).toLowerCase());}hv=sessionStorage.getItem(KEY)||'';}catch(e){hv=String(Q.hero||'').toLowerCase();}
 var TEST=hv==='b';if(hv==='a2'||(!LIVE&&!TEST))return;
-var TRACK=false;if(LIVE&&!TEST&&attr('data-ab')==='1'){if(MBH.ab()!=='B')return;TRACK=true;}
 if(!MBH.isHome())return;
+var TRACK=false;if(LIVE&&!TEST&&attr('data-ab')==='1'){if(MBH.ab()!=='B')return;TRACK=true;}
 var BASE=attr('data-assets')||'https://cdn.jsdelivr.net/gh/DarkMoinar/manobonsai-meniu@main/hero-b/';if(BASE.slice(-1)!=='/')BASE+='/';
 var D=document,H=D.documentElement,W=window,C=MBH.C;H.classList.add('hb-on');
 var fix=function(s){return s.replace(/@A@([^@]+)@/g,function(m,n){return BASE+n;});};

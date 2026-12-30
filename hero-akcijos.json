@@ -14,8 +14,8 @@
  },
  "de": {
   "pristatymas_dienomis": 4,
-  "nemokamas_pristatymas": "Kostenloser Versand",
-  "nemokamas_nuo": 0,
+  "nemokamas_pristatymas": "Kostenloser Versand ab 40 €",
+  "nemokamas_nuo": 40,
   "akcijos": []
  }
 }
