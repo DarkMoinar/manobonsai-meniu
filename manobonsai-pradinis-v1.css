@@ -416,6 +416,7 @@ html.mbhp-on .ins-tile--announcement-bar{display:none!important}
 
 /* Naujienlaiškio kortelė (kaip dizaine): viduje – esama Omnisend įterpiama forma, perstilizuota tik šioje kortelėje.
    Omnisend tekstai prieš el. pašto lauką ir nuotrauka slepiami (antraštė – mūsų), laukas ir mygtukas – vienoje „piliulėje“, sutikimas ir pastabos – po jais. */
+#mbhp-home .cnwf>[id^="omnisend-embedded-v2-"]{padding:0!important;margin:0!important;background:none!important}
 #mbhp-home .cnwf{position:relative;margin-top:2px;min-height:64px}
 #mbhp-home .cnwf [class*="omnisend-form-"][class*="-content"],#mbhp-home .cnwf [class*="-content-inner"],#mbhp-home .cnwf form,#mbhp-home .cnwf [class*="-success-sections-container"],
 #mbhp-home .cnwf [class*="-section-"]:not([class*="-opacity-layer"]){width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}

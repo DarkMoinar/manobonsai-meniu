@@ -1,0 +1,344 @@
+/* meinebonsai-pradinis-v1.js – meinebonsai.de pagrindinis puslapis (V11), visi blokai po hero.
+   Veikia TIK pagrindiniame puslapyje, TIK jei jame yra blokas <div id="mbhp-home"> (arba peržiūros režime ?pradinis=1).
+   Kituose puslapiuose šis failas nieko nedaro. Visi stiliai – tik .mbhp viduje; pavadinimai mbhp-* (nesikerta su meniu, prekės puslapio ir kt. skriptais).
+   Prekės, kiekiai ir kainos – iš Ecwid (viešas tik skaitymo raktas); sezonas, proga ir pristatymo data – pagal datą.
+   GA4: hp_block_view, hp_block_click, view_item_list, select_item (+ hp_block_purchase – sekimo faile). Nė vienas nėra „Key event“.
+   Peržiūros: ?pradinis=1 (įjungti peržiūrą svetainėje), ?pradinis=0 (išjungti), &data=2027-02-01, &sezonas=pavasaris, &proga=mama, &mbdebug=1 (GA4 DebugView + konsolė).
+   Versija 1.0.0 */
+!function(G){
+'use strict';
+var CFG={"c":"de","store":"86112880","token":"public_EwBDbuwh9VcGMvp6wbfeW3p6YYJuScF1","tz":"Europe/Berlin","cut":4,"free":0,"hol":["lt","de"],"cur":{"sym":"€","dec":",","th":".","after":true},"mon":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],"monNom":["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],"cat":{"trees":210041784,"kamb":147972329,"lauko":147980576,"prad":210041788,"jap":210042296,"zyd":164011278,"iki":210042297,"komp":209923622,"reik":162802305,"fik":163200071,"pus":163190060,"klev":163190061,"azal":210041787,"kad":163190824,"vis":210041523,"xmas":209793115,"blog":164775141,"idejos":174383758},"url":{"trees":"https://meinebonsai.de/products/bonsai-baume","kamb":"https://meinebonsai.de/products/zimmerbonsai","lauko":"https://meinebonsai.de/products/gartenbonsai","prad":"https://meinebonsai.de/products/bonsai-fur-einsteiger","jap":"https://meinebonsai.de/products/bonsai-aus-japan","zyd":"https://meinebonsai.de/products/bluhend","iki":"https://meinebonsai.de/products/bonsai-bis-50-eu","komp":"https://meinebonsai.de/products/bonsai-sets","reik":"https://meinebonsai.de/products/bonsai-pflegewerkzeuge","fik":"https://meinebonsai.de/products/bonsai-ficus","pus":"https://meinebonsai.de/products/japanische-kiefer","klev":"https://meinebonsai.de/products/ahorn-bonsai","azal":"https://meinebonsai.de/products/azaleen-bonsai","kad":"https://meinebonsai.de/products/wacholder-bonsai","vis":"https://meinebonsai.de/products/glyzinien-bonsai","xmas":"https://meinebonsai.de/products/weihnachtsgeschenke","blog":"https://meinebonsai.de/products/artikel","idejos":"https://meinebonsai.de/products/bonsai-als-geschenk","visi":"https://meinebonsai.de/products/bonsai-baume","pat":"https://meinebonsai.de/products/artikel","kup":"https://meinebonsai.de/products/geschenkkarte","verslui":"https://meinebonsai.de/firmengeschenke","cart":"https://meinebonsai.de/cart","care":"https://meinebonsai.de/products/so-sollten-sie-einen-bonsai-baum-pflegen","choose":"https://meinebonsai.de/products/bonsai-fur-anfanger","prune":"https://meinebonsai.de/products/bonsai-schneiden","price":"https://meinebonsai.de/products/bonsai-baum-preis"},"cats":{"kamb":{"url":"https://meinebonsai.de/products/zimmerbonsai","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/147972329/6497869883.jpg"},"lauko":{"url":"https://meinebonsai.de/products/gartenbonsai","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/147980576/6497869909.jpg"},"prad":{"url":"https://meinebonsai.de/products/bonsai-fur-einsteiger","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/210041788/6501143453.jpg"},"jap":{"url":"https://meinebonsai.de/products/bonsai-aus-japan","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/210042296/6501118115.jpg"},"zyd":{"url":"https://meinebonsai.de/products/bluhend","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/164011278/6501115001.jpg"},"iki":{"url":"https://meinebonsai.de/products/bonsai-bis-50-eu","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/210042297/6501121573.jpg"},"komp":{"url":"https://meinebonsai.de/products/bonsai-sets","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/209923622/6497869845.jpg"},"reik":{"url":"https://meinebonsai.de/products/bonsai-pflegewerkzeuge","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/162802305/6497869943.jpg"}},"blog":{"175149264":{"url":"https://meinebonsai.de/products/bonsai-standort","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/175149264/6497049275.jpg","img2":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/175149264/6497049277.jpg","title":"Der richtige Standort für Ihren Bonsai","text":"Licht, Temperatur und Winterquartier für Zimmer- und Gartenbonsai – mit Tipps für Ficus, Ulme, Kiefer, Ahorn und Wacholder.","cat":"care","min":8},"175145762":{"url":"https://meinebonsai.de/products/bonsai-fur-anfanger","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/175145762/6497047795.jpg","img2":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/175145762/6497047797.jpg","title":"Bonsai für Anfänger","text":"Was Sie vor dem Kauf wissen sollten, welche Ausrüstung Sie brauchen und welche pflegeleichten Arten sich eignen.","cat":"choice","min":11},"164774887":{"url":"https://meinebonsai.de/products/so-sollten-sie-einen-bonsai-baum-pflegen","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/164774887/6497021429.jpg","img2":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/164774887/6497021431.jpg","title":"So pflegen Sie Ihren Bonsai richtig","text":"Standort, Gießen, Düngen, Luftfeuchtigkeit und Winterpflege – die wichtigsten Regeln für Zimmer- und Gartenbonsai.","cat":"care","min":15},"170514505":{"url":"https://meinebonsai.de/products/bonsai-umtopfen","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/170514505/6497031687.jpg","img2":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/170514505/6497031689.jpg","title":"Bonsai umtopfen","text":"Wann und wie oft, welche Erde und welcher Topf passen – eine Anleitung Schritt für Schritt.","cat":"care","min":13},"164774886":{"url":"https://meinebonsai.de/products/bonsai-schneiden","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/164774886/6497019493.jpg","img2":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/164774886/6497019495.jpg","title":"Bonsai schneiden","text":"Pflegeschnitt oder Gestaltungsschnitt, die beste Zeit und das passende Werkzeug – Schritt für Schritt.","cat":"care","min":7},"169566751":{"url":"https://meinebonsai.de/products/bonsai-verliert-blatter","img":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/169566751/6497031645.jpg","img2":"https://d2j6dbq0eux0bg.cloudfront.net/images/86112880/categories/169566751/6497031647.jpg","title":"Bonsai verliert Blätter: Was tun?","text":"Gießfehler, Licht, Temperatur oder Schädlinge – wie Sie die Ursache finden und Ihren Baum retten.","cat":"help","min":14}},"art":{"ziema":175149264,"pavasaris":170514505,"vasara":164774886,"ruduo":169566751,"choose":175145762,"care":164774887},"blogN":null,"rev":[{"t":"Ich habe schon 2 Bonsais bestellt. Eine Ulme und eine Myrte. Ich bin sehr zufrieden. Die Bäumchen sind gesund und kamen unbeschadet an. Klare Empfehlung.","a":"Mario Schönmetzler"},{"t":"Verpackung war perfekt, praktisch unmöglich, dass der Baum beschädigt ankommt. Sehr schöner Baum und sehr guter Support!","a":"Max Stuhlsatz"},{"t":"Sehr schön gewachsenes, gesundes Bäumchen. Die Schale ging beim Transport zu Bruch – nach einer kurzen Nachricht war eine neue unterwegs. Klare 5 Sterne.","a":"Kirsten"}],"occ":[["valentinas","d:1:14",35,2],["mama","sun:4:2",35,3],["tetis","easter:39",35,1],["kaledos","d:11:24",35,3]],"occPool":{"valentinas":[["zyd","komp"],"val"],"moterys":[["zyd"],null],"mama":[["azal","vis","zyd"],null],"tetis":[["pus","kad","komp"],null],"mokytojai":[["prad"],"mok"],"kaledos":[["xmas"],null],"babcia":[["prad","zyd"],"babcia"],"proga":[["komp","trees"],"proga"]},"occImg":{"proga":"occ-proga","valentinas":"occ-valentinas","moterys":"occ-kovo8","mama":"occ-mama","tetis":"occ-tetis","mokytojai":"occ-mokytojai","kaledos":"occ-kaledos","babcia":"occ-mama"},"cap":{"val":60,"proga":80,"mok":80},"pins":{"season":{"ziema":[[626437950,["c_bloom"],"n_ser"],[879698780,["c_easy"],"n_rock"]],"pavasaris":[[785452589,["c_easy"],"n_berry"],[813737851,["c_bloom"],"n_wist"],[812524357,["c_jap"],"n_jp"]],"vasara":[[879697559,["c_easy"],"n_casc"],[822544753,["c_out"],"n_ginkgo"],[809064775,["c_jap"],"n_pine"],[639599339,["c_out"],"n_outt"]],"ruduo":[[818295271,["c_out"],"n_fire"],[558483001,["c_out"],"n_comp"]]},"occ":{"valentinas":[[785452589,["c_redb"]],[870023023,["c_berry"]]],"moterys":[[626437950,["c_bloom"]],[853617273,["c_berry"]],[813737851,["c_may"]]],"mama":[[812524357,["c_jap"]],[813737851,["c_may"]],[848191757,["c_bloom"]]],"tetis":[[879697559,["c_juni"]],[809064775,["c_pinec"]],[786374783,["c_tools"]]],"mokytojai":[[869717279,["c_easy"]],[792584825,["c_easy"]],[879698780,["c_rock"]]],"kaledos":[[786374783,["c_tools"]]],"babcia":[[869717279,["c_easy"]],[626437950,["c_bloom"]],[879698780,["c_rock"]],[792584825,["c_easy"]]],"proga":[[785452589,["c_redb"]],[870023023,["c_berry"]]]},"finder":[{"items":[[869717279,["c_easy"]],[792584825,["c_easy"]],[879698780,["c_rock"]]],"gift":[[869717279,["c_easy"]],[879698780,["c_rock"]]]},{"items":[[626437950,["c_bloom"]],[879889056,["c_scent"]],[681916294,["c_small"]]],"gift":[[626437950,["c_bloom"]],[879889056,["c_scent"]]]},{"items":[[879878910,["c_rock"]],[766992455,["c_mature"]]],"gift":[[879878910,["c_rock"]]]},{"items":[[869717279,["c_easy"]],[879698780,["c_rock"]],[766992455,["c_mature"]]],"gift":[[869717279,["c_easy"]],[879698780,["c_rock"]]]},{"items":[[879697559,["c_out"]],[822544753,["c_out"]],[785452589,["c_berry"]],[840595256,["c_out"]]],"gift":[[879697559,["c_out"]],[785452589,["c_berry"]],[822544753,["c_out"]]]},{"items":[[809064775,["c_jap"]],[812524357,["c_jap"]],[817390047,["c_jap"]]],"gift":[[809064775,["c_jap"]],[812524357,["c_jap"]]]}]},"finderPool":["prad","kamb","kamb","fik","lauko","jap"],"uq":[[878854695,"sc-pusis",[73,33],"u_pine","Pinus parviflora · P38"],[758069867,"sc-satsuki",[78,38],"u_sats","Rhododendron indicum · P35"],[878836189,"sc-bukas",[73,30],"u_fagus","Fagus crenata · P55"],[826558540,"sc-guoba",[76,36],"u_cork","Ulmus parvifolia · P40"],[825039251,"sc-klevai",[67,34],"u_desh","Acer palmatum · P38"]],"extra":[],"nl":"6b106bcfd4df3c5520decfe6","heroTile":"custom-code-qEFDtn","hide":["announcement-bar","category-products","categories","products"],"hideCode":["6dwzUH","yLXjfK","mX3Hbq","ze7DCN","PD8LDH","aT26xL","vyPmCb"],"anchor":{"choose":"einsteiger","price":"bonsai-preis","prune":"schneiden"},"fonts":"https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&text=%E4%B8%80%E4%B8%83%E4%B8%89%E4%B9%9D%E4%BA%8C%E4%BA%94%E4%BC%9A%E4%BF%A1%E5%85%AB%E5%85%AD%E5%86%AC%E5%8D%81%E5%95%8F%E5%9B%9B%E5%A4%8F%E5%AD%A3%E5%BE%97%E6%96%B0%E6%98%A5%E6%9C%9F%E7%82%B9%E7%89%A9%E7%8F%8D%E7%9F%A5%E7%A7%8B%E8%B4%88%E9%81%B8&display=swap","t":{"lab":{"season":"Empfehlungen der Saison","finder":"Hilfe bei der Auswahl","occ":"Der nächste Anlass","gifts":"Geschenke","uq":"Unikate","new":"Neuheiten","trust":"Vertrauen","sale":"Angebote","blog":"Ratgeber","faq":"Fragen"},"trees":["Baum","Bäume","Bäume"],"days":["Tag","Tage","Tage"],"prom":[["truck","Kostenloser Versand","in 2–3 Tagen bei Ihnen","in 2–3 Tagen"],["clock","Lieferung bis {d}","bei Bestellung heute","bei Bestellung heute"],["box","Sorgfältig verpackt","Ihr Bäumchen kommt sicher an","kommt sicher an"],["gift","Geschenkkarte","sofort per E-Mail","sofort per E-Mail"]],"gap":null,"got":null,"cs_t":"Was suchen Sie?","cs_all":"Alle Bäume ({n})","cs_all1":"Alle Bäume ({n})","cs_sub":"{n} · ab {p}","cs_cnt":"{n} {trees}","cs":{"kamb":"Zimmerbonsai","lauko":"Gartenbonsai","prad":"Für Einsteiger","jap":"Aus Japan","zyd":"Blühende","iki":"Bis 50 €","komp":"Sets","reik":"Zubehör"},"cs_reik":"Schalen, Werkzeuge","season":{"ziema":["Für den Winter – <em>Zimmerbonsai</em>","Vier Bäumchen, denen der Winter nichts anhaben kann. Diese Auswahl wechselt von selbst mit der Jahreszeit.","Alle Zimmerbonsai ({n})"],"pavasaris":["Im Frühling – <em>blühende Bonsai</em>","Azaleen, Glyzinien und Zwergmispeln blühen auf – Bäumchen, die jedes Jahr mit Blüten erfreuen.","Alle blühenden ({n})"],"vasara":["Für den Sommer – <em>Gartenbonsai</em>","Kiefern, Wacholder und Ginkgos lieben Sonne und frische Luft – Terrasse oder Garten sind für sie der beste Platz.","Alle Gartenbonsai ({n})"],"ruduo":["Für den Herbst – <em>farbige Ahorne</em>","Japanische Ahorne färben sich rot und golden – der Herbst ist ihre schönste Zeit.","Alle Ahorne ({n})"]},"fnd":["Sie wissen nicht, welcher passt? <em>Wir helfen.</em>","Drei Fragen – und Sie sehen sofort, welche Bäumchen genau zu Ihnen passen."],"fq":[["Wo soll das Bäumchen stehen?",["Auf der Fensterbank","Weiter vom Fenster","Draußen"]],["Wie viel Zeit möchten Sie investieren?",["So wenig wie möglich","Mittel","Ich gestalte gern"]],["Für wen kaufen Sie?",["Für mich","Als Geschenk"]]],"fk":["Passt zu Ihnen","Passt als Geschenk"],"fgift":"Unsicher, ob es passt? Die Geschenkkarte kommt sofort per E-Mail","kup":"Geschenkkarte per E-Mail","fp":[["Verzeihende Zimmerbonsai","Alle für Einsteiger",["Verzeihen den einen oder anderen Gießfehler","Mögen eine helle Fensterbank und sind das ganze Jahr grün","Gießen, wenn die Erde angetrocknet ist – mehr nicht"]],["Bäumchen für die helle Fensterbank","Alle Zimmerbonsai",["Eine helle Fensterbank ist für sie der beste Platz","Brauchen etwas mehr Aufmerksamkeit als ein Ficus","Junischnee und Fukientee danken es mit Blüten"]],["Zimmerbonsai zum Gestalten","Alle Zimmerbonsai",["Wachsen nach Schnitt und Drahtung gut weiter","Jedes Jahr schöner – die Form bestimmen Sie selbst","Eine Schnittanleitung finden Sie in unserem Ratgeber"]],["Die Robustesten – Ficus","Alle Ficus",["Kommen mit weniger Licht aus als andere Bonsai","Pflegeleicht – auch für Einsteiger geeignet","Näher am Fenster wachsen sie noch besser, im Winter hilft eine Pflanzenlampe"]],["Robuste Gartenbonsai","Alle Gartenbonsai",["Überwintern draußen – sie brauchen einen echten Winter","Robust und anspruchslos","Im Sommer ist regelmäßiges Gießen das Wichtigste"]],["Japanische Ahorne, Kiefern und Azaleen","Alle aus Japan",["Von Sammlern geschätzte Bäume","Gestaltet durch Schnitt und Draht – eine Arbeit, die Freude macht","In jeder Jahreszeit ein anderes Bild"]]],"occ":{"proga":[["Für jeden Anlass","GEBURTSTAG · EINZUG"],"Ein lebendiges Geschenk – <em>für jeden Anlass</em>","Zum Geburtstag, zum Einzug oder einfach als Dankeschön – ein Bäumchen wächst jahrelang und erinnert jeden Tag daran, wer es geschenkt hat.","Als Geschenk verpackter Bonsai mit Schlüssel"],"valentinas":[["14. Februar","VALENTINSTAG"],"Zum Valentinstag – <em>ein lebendiges Geschenk</em>","Blumen welken nach einer Woche, ein Bonsai wächst jahrelang und erinnert jeden Tag daran, wer ihn geschenkt hat.","Als Geschenk verpackter Bonsai"],"mama":[["{d}","MUTTERTAG"],"Für Mama – <em>ein Geschenk, das wächst</em>","Eine blühende Azalee oder Glyzinie blüht jedes Jahr neu und erinnert sie jedes Mal daran, dass Sie an sie gedacht haben.","Blühende Azalee mit Fliederzweig"],"tetis":[["{d}","VATERTAG"],"Für Papa – <em>Baum und Werkzeug</em>","Kiefer, Wacholder oder ein Set mit Schere – ein Geschenk für alle, die gern mit den eigenen Händen gestalten.","Wacholder mit Schere und Notizbuch"],"kaledos":[["24. Dezember","HEILIGABEND"],"Zu Weihnachten – <em>ein lebendiges Geschenk</em>","Unter dem Weihnachtsbaum – ein Bäumchen, das noch viele Weihnachten wächst und jedes Jahr an dieses Fest erinnert.","Wacholder mit Kerze und Geschenkbox"]},"when":"<i>noch {n} {days}</i> Lieferung in 2–3 Tagen","when_pl":"Lieferung in 2–3 Tagen · Geschenkkarte – sofort per E-Mail","late":"Zu spät für den Versand? Die Geschenkkarte senden wir sofort per E-Mail.","occ_cta":["Alle Geschenkideen","Geschenkkarte per E-Mail"],"uq":["Gefällt Ihnen das Bild? <em>Der Baum ist im Shop</em>","Jeder dieser Bäume ist ein Einzelstück. Tippen Sie auf den Punkt im Bild oder wählen Sie unten einen anderen Baum.","Jeder ist ein Einzelstück. Tippen Sie auf den Punkt oder wählen Sie unten."],"icj":"Ichigo ichie – eine Begegnung, ein einziges Mal","hko":"Unikat","uq_prev":"Vorheriger Baum","uq_next":"Nächster Baum","uq_dot":"{nm} – Baum ansehen","uq_see":"Baum ansehen","uq_show":"Zeigen: {nm}","uq_alt":"{nm} – Szene","uq_note":"Die Szenen entstanden nach echten Fotos dieser Bäume – diese finden Sie auf der Produktseite.","uqn":{"u_pine":["Japanische Weißkiefer","Weißkiefer"],"u_sats":["Japanische Satsuki-Azalee","Satsuki-Azalee"],"u_fagus":["Japanische Buche","Japanische Buche"],"u_kozan":["Satsuki-Azalee „Kozan“","Azalee „Kozan“"],"u_cork":["Chinesische Ulme mit Korkrinde","Ulme „Cork bark“"],"u_desh":["Japanischer Ahornwald „Deshojo“","Ahornwald „Deshojo“"]},"new":["Gerade <em>eingetroffen</em>","Die neuesten Bäumchen in unserem Shop. Diese Reihe aktualisiert sich von selbst, sobald wir neue einstellen."],"all_trees":"Alle Bonsai-Bäume","b_new":"Neu","trust":"Von der Bestellung <em>bis zur Fensterbank</em>","steps":[["cart","Sie bestellen","Online, rund um die Uhr."],["box","Wir verpacken","Sorgfältig – damit Ihr Bäumchen sicher ankommt."],["truck","2–3 Tage","Per Paketdienst – der Versand ist kostenlos."],["chat","Wir beraten weiter","Schreiben Sie uns oder rufen Sie an – wir helfen bei der Pflege."]],"dlvn":"","rv":"Was <em>unsere Kunden</em> sagen","rv_n":["{a}–{b} von {n}","{a} von {n}"],"rv_prev":"Vorherige Bewertung","rv_next":"Nächste Bewertung","sale":["Jetzt – <em>zu besseren Preisen</em>","Einige Bäumchen sind derzeit reduziert – die Gelegenheit, einen reiferen Baum günstiger zu bekommen."],"b_sale":"Sale","blog":["Damit Ihr Bäumchen <em>lange und schön</em> wächst","Kurze, klare Anleitungen aus unserem Ratgeber – von der Wahl des ersten Bäumchens bis zur Überwinterung.","Alle Artikel ({n})"],"b_season":"Diese Saison","bmeta":"· {m} Min. Lesezeit","read":"Lesen","bcat":{"care":"Pflege","choice":"Auswahl","help":"Hilfe"},"faq":["Häufige <em>Fragen</em>","Kurze Antworten auf das, was Sie uns am häufigsten fragen."],"faq_more":"Weitere Fragen ({n})","faqs":[["Welcher Bonsai eignet sich für Einsteiger?","<p>Am einfachsten sind Ficus und Chinesische Ulme: Sie wachsen im Zimmer und verzeihen den einen oder anderen Fehler. Alle pflegeleichten Bäumchen und den Ratgeber „Bonsai für Anfänger“ finden Sie an einem Ort.</p><p><a class=\"more\" data-e=\"nuoroda\" href=\"{u:prad}\">Bonsai für Einsteiger {arr}</a></p>"],["Zimmer- oder Gartenbonsai?","<p>Zimmerbonsai sind tropische Bäumchen, die das ganze Jahr über in der Wohnung grünen. Gartenbonsai (Ahorne, Kiefern, Wacholder) leben draußen und brauchen einen echten Winter.</p>"],["Was kostet ein Bonsai?","<p>In unserem Shop – von {min} bis {max}. Der Preis hängt von Art, Größe und Alter ab: Junge Bäumchen kosten einige zehn Euro, ausgewachsene Sammlerbäume mehrere Tausend.</p>{ranges}<p><a class=\"more\" data-e=\"nuoroda\" href=\"{u:price}\">Mehr zum Bonsai-Preis {arr}</a></p>"],["Wie pflege ich einen Bonsai, damit er lange lebt?","<p>Das Wichtigste sind Gießen, Licht, Düngen und Überwinterung. Alle Regeln haben wir in einem Ratgeber zusammengefasst.</p><p><a class=\"more\" data-e=\"nuoroda\" href=\"{u:care}\">Zum Pflege-Ratgeber {arr}</a></p>"],["Wie schnell liefern Sie?","<p>Der Versand ist kostenlos, die Lieferung dauert 2–3 Tage.</p>"],["Ich weiß nicht, welchen Baum ich verschenken soll. Was tun?","<p>Verschenken Sie eine Geschenkkarte: Wir senden sie sofort per E-Mail, und sie ist unbegrenzt gültig.</p><p><a class=\"more\" data-e=\"nuoroda\" href=\"{u:kup}\">Zur Geschenkkarte {arr}</a></p>"]],"ranges":{"t":"Preise der beliebtesten Arten:","fik":"Ficus","pus":"Kiefern","klev":"Ahorne","azal":"Azaleen"},"end":["Noch auf der Suche?","{n} Bonsai-{trees} – <em>an einem Ort</em>","Vom Ficus für die Fensterbank für {min} bis zu Sammlerbäumen. Sorgfältig verpackt und kostenlos in 2–3 Tagen geliefert.","Alle Bäume ansehen"],"nl":["Newsletter","Sichern Sie sich <em>−10 %</em> auf Ihre erste Bestellung","Einmal im Monat – was Ihr Bäumchen in dieser Saison braucht, und Neues aus unserem Shop. Abmelden jederzeit möglich.","−10 % sichern"],"notes":{"n_ser":"Blüht mit kleinen weißen Blüten","n_light":"Liebt eine helle Fensterbank","n_tough":"Robust und dankbar","n_rock":"Mit dekorativem Stein","n_pink":"Rosa Blüten im Mai","n_berry":"Blüht, im Herbst rote Beeren","n_wist":"Blütentrauben im Mai","n_jp":"In Japan gezogen","n_casc":"Äste fallen als Kaskade","n_ginkgo":"Ginkgo – ein lebendes Fossil","n_pine":"Japanische Weißkiefer","n_outt":"Robuster Gartenbonsai","n_coral":"Korallenrote Äste im Winter","n_lace":"Spitzenfeine Blätter","n_fire":"Feuerrote Blätter im Frühling","n_comp":"Kompakt, mit kleinen Blättern"},"chips":{"c_bloom":"Blüht","c_mid":"Mittlere Pflege","c_easy":"Pflegeleicht","c_jap":"Aus Japan","c_out":"Garten","c_in":"Zimmer","c_stand":"Mit Ständer","c_redb":"Rote Beeren","c_berry":"Beeren","c_pinkf":"Rosa Blüten","c_may":"Blüht im Mai","c_juni":"Wacholder","c_pinec":"Kiefer","c_tools2":"Mit Werkzeug","c_tools":"Werkzeug","c_rock":"Mit Stein","c_set":"Set","c_two":"Zwei Bäumchen","c_scent":"Duftende Blätter","c_small":"Kleine Blätter","c_s":"S-Form","c_mature":"Ausgewachsen"},"cart":"In den Warenkorb"}},ICON={"truck":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M3 6h11v9H3zM14 9h4l3 3v3h-7z\"/><circle cx=\"7\" cy=\"17\" r=\"1.8\"/><circle cx=\"17\" cy=\"17\" r=\"1.8\"/></svg>","clock":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>","box":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M3.5 8 12 4l8.5 4v8L12 20l-8.5-4z\"/><path d=\"M3.5 8 12 12l8.5-4M12 12v8\"/></svg>","bus":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"13\" rx=\"2.5\"/><path d=\"M4 11h16M8 17v2.5M16 17v2.5\"/><circle cx=\"8\" cy=\"14\" r=\".9\"/><circle cx=\"16\" cy=\"14\" r=\".9\"/></svg>","gift":"<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><rect x=\"3.5\" y=\"9\" width=\"17\" height=\"11\" rx=\"1.5\"/><path d=\"M2.5 9h19v-3h-19zM12 6v14M12 6c-2-3-6-3-6-.5S12 6 12 6zM12 6c2-3 6-3 6-.5S12 6 12 6z\"/></svg>","cart":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h10.2L20 7H6.3\"/><circle cx=\"9\" cy=\"19\" r=\"1.4\"/><circle cx=\"17\" cy=\"19\" r=\"1.4\"/></svg>","chat":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/></svg>","arr":"<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg>"},VER='1.0.0';
+var T=CFG.t,C=CFG.c,CAT=CFG.cat;
+/* ------------------------------------------------------------ pagalbinės */
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function tpl(s,v){return String(s).replace(/\{([a-z0-9_]+)\}/gi,function(m,k){return v&&v[k]!=null?v[k]:m;});}
+function hash(s){var h=5381,i=s.length;while(i)h=(h*33)^s.charCodeAt(--i);return(h>>>0).toString(36);}
+function plf(n){n=Math.abs(n);if(C==='lt')return n%10===1&&n%100!==11?0:(n%10>=2&&(n%100<10||n%100>=20))?1:2;if(C==='pl')return n===1?0:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?1:2;return n===1?0:1;}
+function plw(n,forms){return forms[plf(n)];}
+function price(v){v=+v;if(!(v>0))return'';var r=Math.round(v*100),i=Math.floor(r/100),c=r%100,s=String(i),o='';
+ if(i>=1000){while(s.length>3){o=CFG.cur.th+s.slice(-3)+o;s=s.slice(0,-3);}s=s+o;}
+ return s+(c?CFG.cur.dec+(c<10?'0':'')+c:'')+'\u00a0'+CFG.cur.sym;}
+function pct(n){return C==='pl'?'−'+n+'%':'−'+n+'\u00a0%';}
+var ARR=ICON.arr;
+/* ------------------------------------------------------------ datos (parduotuvės laiko juosta) */
+var U=function(y,m,d){return Date.UTC(y,m,d);},DAY=864e5;
+function partsOf(d){var o={};try{new Intl.DateTimeFormat('en-GB',{timeZone:CFG.tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).forEach(function(x){o[x.type]=+x.value;});}catch(e){}
+ if(!o.year)return{y:d.getFullYear(),m:d.getMonth(),d:d.getDate()};return{y:o.year,m:o.month-1,d:o.day};}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return U(y,mo-1,da);}
+function nthSun(y,m,n){var f=new Date(U(y,m,1)).getUTCDay();return U(y,m,1+((7-f)%7)+(n-1)*7);}
+var HOLC={};
+function hols(y){if(HOLC[y])return HOLC[y];var e=easter(y),o={},add=function(t){o[t]=1;},fx=function(l){l.forEach(function(x){add(U(y,x[0],x[1]));});};
+ CFG.hol.forEach(function(c){
+  if(c==='lt'){fx([[0,1],[1,16],[2,11],[4,1],[5,24],[6,6],[7,15],[10,1],[10,2],[11,24],[11,25],[11,26]]);add(e);add(e+DAY);}
+  if(c==='pl'){fx([[0,1],[0,6],[4,1],[4,3],[7,15],[10,1],[10,11],[11,24],[11,25],[11,26]]);add(e);add(e+DAY);add(e+60*DAY);}
+  if(c==='de'){fx([[0,1],[4,1],[9,3],[11,25],[11,26]]);add(e-2*DAY);add(e+DAY);add(e+39*DAY);add(e+50*DAY);}});
+ (CFG.pause||[]).forEach(function(p){for(var t=p[0];t<=p[1];t+=DAY)add(t);});
+ return HOLC[y]=o;}
+function work(t){var w=new Date(t).getUTCDay();return w!==0&&w!==6&&!hols(new Date(t).getUTCFullYear())[t];}
+function addWork(t,n){while(n>0){t+=DAY;if(work(t))n--;}return t;}
+function subWork(t,n){while(n>0){t-=DAY;if(work(t))n--;}return t;}
+function fmtD(t){var d=new Date(t),m=d.getUTCMonth(),n=d.getUTCDate(),M=CFG.mon;return C==='lt'?M[m]+'\u00a0'+n+'\u00a0d.':C==='pl'?n+'\u00a0'+M[m]:n+'.\u00a0'+M[m];}
+function fmtTag(t){var d=new Date(t),m=d.getUTCMonth(),n=d.getUTCDate(),M=CFG.monNom;return C==='lt'?M[m]+' '+n:C==='pl'?n+' '+CFG.mon[m]:n+'. '+CFG.mon[m];}
+function occDate(rule,y){var r=rule.split(':');if(r[0]==='d')return U(y,+r[1],+r[2]);if(r[0]==='sun')return nthSun(y,+r[1],+r[2]);if(r[0]==='easter')return easter(y)+(+r[1])*DAY;return 0;}
+function season(S){if(S.Q.sezonas&&T.season[S.Q.sezonas])return S.Q.sezonas;var m=S.m;return m===11||m<2?'ziema':m<5?'pavasaris':m<8?'vasara':'ruduo';}
+function occasion(S){var today=S.today,best=null;
+ if(S.Q.proga){if(S.Q.proga==='proga'||!T.occ[S.Q.proga])return{key:'proga'};
+  for(var j=0;j<CFG.occ.length;j++)if(CFG.occ[j][0]===S.Q.proga){var tt=occDate(CFG.occ[j][1],S.y);if(tt<today)tt=occDate(CFG.occ[j][1],S.y+1);best={key:S.Q.proga,t:tt};}}
+ else{var all=[];for(var yy=S.y-1;yy<=S.y+1;yy++)CFG.occ.forEach(function(o){all.push({key:o[0],t:occDate(o[1],yy),win:o[2]*DAY,w:o[3]});});
+  /* mažiau svarbi proga, kurios diena patenka į svarbesnės progos laikotarpį, nerodoma visai (pvz., Vatertag per Muttertag) */
+  all.forEach(function(o){if(today<=o.t&&today>=o.t-o.win&&!all.some(function(p){return p.w>o.w&&o.t>=p.t-p.win&&o.t<=p.t;})){
+   if(!best||o.w>best.w||(o.w===best.w&&o.t<best.t))best=o;}});}
+ if(!best)return{key:'proga'};
+ var last=subWork(best.t,S.cut);return{key:best.key,t:best.t,days:Math.round((best.t-today)/DAY),late:today>last};}
+/* ------------------------------------------------------------ duomenys */
+function norm(a,tree){var w=+a.compareToPrice||0,p=+a.price||0;
+ return{id:a.id,n:a.name||'',p:p,w:w>p?w:0,u:a.url||'',i:a.thumbnailUrl||a.hdThumbnailUrl||'',I:a.hdThumbnailUrl||a.thumbnailUrl||'',c:a.categoryIds||[],t:a.createTimestamp||0,
+  q:a.unlimited?999:(+a.quantity||0),tree:!!tree};}
+function index(R){var X={byId:{},all:[],trees:[],sets:[]};
+ function put(list,tree,into){(list||[]).forEach(function(a){if(!a||!(a.price>0))return;if(X.byId[a.id]){if(tree)X.byId[a.id].tree=true;return;}
+  var p=norm(a,tree);if(!(p.q>0))return;X.byId[p.id]=p;X.all.push(p);if(into)into.push(p);});}
+ put(R.trees,true,X.trees);put(R.sets,false,X.sets);put(R.extra,false,null);
+ X.sets=X.all.filter(function(p){return p.c.indexOf(CAT.komp)>=0;});
+ X.total=X.trees.length;X.blogN=R.blogN||CFG.blogN;return X;}
+function inCat(p,k){if(k==='trees')return p.tree;var id=CAT[k];return!!id&&p.c.indexOf(id)>=0;}
+var RULES=[['komp','c_set'],['zyd','c_bloom'],['prad','c_easy'],['jap','c_jap'],['lauko','c_out'],['kamb','c_in']],RULES_NEW=[['kamb','c_in'],['lauko','c_out']];
+function autoChips(p,rules){for(var i=0;i<rules.length;i++)if(inCat(p,rules[i][0]))return[rules[i][1]];return[];}
+function pick(X,n,pins,pool,cap,used,rules,tag){var out=[];
+ (pins||[]).forEach(function(x){if(out.length>=n)return;var p=X.byId[x[0]];if(!p||used[p.id])return;out.push({p:p,ch:x[1]||[],note:x[2]||''});used[p.id]=1;});
+ if(out.length<n)X.all.forEach(function(p){if(out.length>=n||used[p.id])return;if(!pool(p))return;if(cap&&p.p>cap)return;out.push({p:p,ch:autoChips(p,rules||RULES),note:''});used[p.id]=1;});
+ return out;}
+function poolOf(keys,noSets){return function(p){if(noSets&&inCat(p,'komp'))return false;for(var i=0;i<keys.length;i++)if(inCat(p,keys[i]))return true;return false;};}
+function stat(X,k){var n=0,min=0,max=0,src=k==='komp'?X.sets:X.trees;src.forEach(function(p){if(k!=='trees'&&!inCat(p,k))return;n++;if(!min||p.p<min)min=p.p;if(p.p>max)max=p.p;});return{n:n,min:min,max:max};}
+function species(n){var m=/\(([^)]+)\)/.exec(n);return(m?m[1]:n.split(' ')[0]).toLowerCase().replace(/[^a-ząčęėįšųūžćłńóśźż]/g,'');}
+/* ------------------------------------------------------------ dalys */
+var KJ={season:'季',finder:'選',occ:'贈',gifts:'贈',uq:'珍',new:'新',trust:'信',sale:'得',blog:'知',faq:'問'},KANJI='一二三四五六七八九十';
+function sh(k,center){return'<div class="sh'+(center?' c':'')+'"><span class="kj">'+KJ[k]+'</span><span class="ey">'+T.lab[k]+'</span></div>';}
+function lnk(t,u,cls,e){return'<a class="lnk'+(cls?' '+cls:'')+'" draggable="false" data-e="'+(e||'nuoroda')+'" href="'+esc(u)+'">'+t+' '+ARR+'</a>';}
+function hd(k,title,lead,right,center){var h=sh(k,center),body='<h2 class="h2">'+title+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'');
+ if(right)return h+'<div class="rowh"><div>'+body+'</div>'+right+'</div>';if(center)return h+'<div class="hc">'+body+'</div>';return h+body;}
+function sec(b,cls,inner,state,id){return'<section class="sx '+cls+'" data-b="'+b+'"'+(state?' data-s="'+esc(state)+'"':'')+(id?' id="'+id+'"':'')+'><div class="w">'+inner+'</div></section>';}
+function img(p,sizes){return'<img src="'+esc(p.i)+'"'+(p.I&&p.I!==p.i?' srcset="'+esc(p.i)+' 400w, '+esc(p.I)+' 800w" sizes="'+(sizes||'(max-width:760px) 46vw, 270px')+'"':'')+' alt="" loading="lazy" decoding="async" draggable="false" width="400" height="400">';}
+function card(x,pos,badge){var p=x.p,b='';
+ if(badge)b='<i class="bd'+(p.w?' bd-r':'')+'">'+badge+'</i>';else if(p.w)b='<i class="bd bd-r">'+T.b_sale+'</i>';
+ var ch=(x.ch||[]).map(function(k){return'<i>'+esc(T.chips[k]||k)+'</i>';}).join('');
+ return'<a class="pc" draggable="false" data-e="preke" data-pid="'+p.id+'" data-pos="'+pos+'" href="'+esc(p.u)+'"><span class="pci">'+img(p)+b+'</span><span class="pcn">'+esc(p.n)+'</span>'
+  +(x.note?'<span class="pcnote">'+esc(T.notes[x.note]||x.note)+'</span>':'')+(ch?'<span class="pcc">'+ch+'</span>':'')
+  +'<span class="pcp">'+(p.w?'<s>'+price(p.w)+'</s>':'')+'<b>'+price(p.p)+'</b><em>'+T.cart+' '+ARR+'</em></span></a>';}
+function row(list,cls,badgeFn,lid){return'<div class="g4 '+(cls||'mt')+' hsx hsp" data-l="'+lid+'">'+list.map(function(x,i){return card(x,i+1,badgeFn?badgeFn(x):'');}).join('')+'</div>';}
+function u(k){return CFG.url[k]||CFG.url.visi;}
+/* ------------------------------------------------------------ blokai */
+function bProm(S){var cells=T.prom.map(function(c,i){var b=c[1],s=c[2],m=c[3];
+  if(i===0&&S.cart&&CFG.free>0&&T.gap){var gap=CFG.free-S.cart.sum;if(gap>0){b=T.gap[0];s=m=tpl(T.gap[1],{x:price(gap)});}else{b=T.got[0];s=m=tpl(T.got[1],{x:price(S.cart.sum)});}}
+  var v={free:price(CFG.free),d:fmtD(S.dlv)};b=tpl(b,v);s=tpl(s,v);m=tpl(m,v);
+  return'<div class="pr">'+ICON[c[0]]+'<div><b>'+b+'</b>'+(s===m?'<span>'+s+'</span>':'<span class="vD">'+s+'</span><span class="vM">'+m+'</span>')+'</div></div>';}).join('');
+ return'<section class="prom prom2" data-b="pazadai"><div class="w prq">'+cells+'</div></section>';}
+function bCats(S,X){var keys=['kamb','lauko','prad','jap','zyd','iki','komp','reik'];
+ var cs=keys.map(function(k){var c=CFG.cats[k];if(!c)return'';var sub='',st=stat(X,k);
+  if(k==='reik')sub=T.cs_reik;else if(k==='iki'){if(st.n)sub=tpl(T.cs_cnt,{n:st.n,trees:plw(st.n,T.trees)});}else if(st.n)sub=tpl(T.cs_sub,{n:st.n,p:price(st.min)});
+  return'<a class="csc" data-e="kategorija" href="'+esc(c.url)+'"><span class="im"><img src="'+esc(c.img)+'" alt="" loading="lazy" decoding="async" width="400" height="400"></span><b>'+esc(T.cs[k])+'</b><span>'+sub+'</span></a>';}).join('');
+ var n=X.total,all=(C==='lt'&&n%10===1&&n%100!==11)?T.cs_all1:T.cs_all;
+ return'<section class="cst" data-b="kategorijos"><div class="w"><div class="csh"><span class="ey3">'+T.cs_t+'</span>'+lnk(tpl(all,{n:n,trees:plw(n,T.trees)}),u('visi'))+'</div><div class="csg hsx">'+cs+'</div></div></section>';}
+function bSeason(S,X,used){var k=season(S),t=T.season[k],cat={ziema:'kamb',pavasaris:'zyd',vasara:'lauko',ruduo:'klev'}[k];
+ var list=pick(X,4,CFG.pins.season[k],poolOf([cat],true),0,used);if(list.length<2)return'';
+ var more=tpl(t[2],{n:stat(X,cat).n}),mu=CFG.url[cat];
+ return sec('sezonas','paper plh szs','<span class="szk" lang="ja" aria-hidden="true">'+{ziema:'冬',pavasaris:'春',vasara:'夏',ruduo:'秋'}[k]+'</span>'
+  +hd('season',t[0],t[1],lnk(more,mu,'vD'))+row(list,'','','hp_sezonas')+lnk(more,mu,'vM'),k);}
+function fIndex(S){var fa=S.fa,fb=S.fb;return fa===2?(fb===2?5:4):(fa===1?3:fb);}
+function finderRes(S,X){var p=fIndex(S),g=S.fc,pr=T.fp[p],pins=CFG.pins.finder[p][g?'gift':'items'],key=CFG.finderPool[p];
+ var list=pick(X,4,pins,g?poolOf(['komp',key]):poolOf([key],true),0,{});
+ var why=pr[2].slice(0,2).concat(g?[T.fgift]:pr[2].slice(2)),st=stat(X,key);
+ var links=lnk(pr[1]+' ('+st.n+')',CFG.url[key])+(g?lnk(T.kup,CFG.url.kup,'','kuponas'):'');
+ return'<div class="fres" data-r="'+p+'-'+g+'"><div class="frt"><span class="k2">'+T.fk[g]+'</span><h3>'+pr[0]+'</h3><ul class="fwhy">'+why.map(function(w){return'<li>'+w+'</li>';}).join('')
+  +'</ul><div class="frl">'+links+'</div></div>'+row(list,'frp','','hp_parinkiklis')+'</div>';}
+function bFinder(S,X){var st=[S.fa,S.fb,S.fc];
+ var qs=T.fq.map(function(q,n){return'<div class="fq"><span class="fqn">'+(n+1)+'</span><h3>'+q[0]+'</h3><div class="opt">'
+  +q[1].map(function(o,k){var on=st[n]===k;return'<button type="button" data-e="atsakymas" data-f="'+n+':'+k+'"'+(on?' class="on"':'')+' aria-pressed="'+on+'">'+o+'</button>';}).join('')+'</div></div>';}).join('');
+ return sec('parinkiklis','ivory',hd('finder',T.fnd[0],T.fnd[1])+'<div class="fnd"><div class="fndq">'+qs+'</div><div class="fndr" aria-live="polite">'+finderRes(S,X)+'</div></div>','',CFG.anchor.choose);}
+function bOcc(S,X,used){var o=occasion(S),k=o.key,t=T.occ[k]||T.occ.proga;if(!T.occ[k])k='proga';
+ var pool=CFG.occPool[k]||[['komp','trees'],'proga'],cap=pool[1]?CFG.cap[pool[1]]:0;
+ var list=pick(X,4,CFG.pins.occ[k],poolOf(pool[0]),cap,used);
+ var tag0=k!=='proga'&&t[0][0]==='{d}'?fmtTag(o.t):t[0][0];
+ var when=k==='proga'?'<span class="when pl">'+T.when_pl+'</span>':o.late?'<span class="when pl">'+T.late+'</span>':'<span class="when">'+tpl(T.when,{n:o.days,days:plw(o.days,T.days)})+'</span>';
+ var ideas='<a class="btn" data-e="mygtukas" href="'+esc(CFG.url.idejos)+'">'+T.occ_cta[0]+' '+ARR+'</a>',gift=lnk(T.occ_cta[1],CFG.url.kup,'','kuponas');
+ if(o.late)ideas='<a class="btn" data-e="kuponas" href="'+esc(CFG.url.kup)+'">'+T.occ_cta[1]+' '+ARR+'</a>',gift=lnk(T.occ_cta[0],CFG.url.idejos);
+ var im=CFG.occImg[k]||CFG.occImg.proga;
+ return sec('proga','sand','<div class="occx"><div class="im"><img src="'+A(im+'.webp')+'" srcset="'+A(im+'-m.webp')+' 720w, '+A(im+'.webp')+' 1200w" sizes="(max-width:760px) 92vw, 560px" alt="'+esc(t[3])+'" loading="lazy" decoding="async" width="1200" height="900">'
+  +'<span class="tag"><b>'+tag0+'</b><span>'+t[0][1]+'</span></span></div><div class="ftx">'+sh(k!=='proga'?'occ':'gifts')+'<h2 class="h2">'+t[1]+'</h2>'+when
+  +'<p class="lead">'+t[2]+'</p><div class="ctas">'+ideas+gift+'</div></div></div>'+(list.length?row(list,'mt occp','','hp_proga'):''),k+(o.late?'-velu':''));}
+var CHEV={l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'};
+function uqList(X){return CFG.uq.filter(function(x){return!!X.byId[x[0]];});}
+function uqHot(S,X,L){var n=L.length,k=((S.u%n)+n)%n,x=L[k],p=X.byId[x[0]],nm=T.uqn[x[3]][0],f=x[2][0]/100,op=Math.min(1,Math.max(0,(1.875*f-.5)/.875)),dxm=Math.round((1.875*f-.875*op)*1000)/10;
+ return'<div class="hot" data-k="'+k+'"><div class="hotim" style="--dx:'+x[2][0]+'%;--dy:'+x[2][1]+'%;--dxm:'+dxm+'%;--op:'+Math.round(op*1000)/10+'%">'
+  +'<img src="'+A(x[1]+'.webp')+'" srcset="'+A(x[1]+'-m.webp')+' 760w, '+A(x[1]+'.webp')+' 1400w" sizes="(max-width:760px) 92vw, 1120px" alt="'+esc(tpl(T.uq_alt,{nm:nm}))+'" loading="lazy" decoding="async" width="1400" height="933">'
+  +'<a class="dot" data-e="scena" data-pid="'+p.id+'" href="'+esc(p.u)+'" aria-label="'+esc(tpl(T.uq_dot,{nm:nm}))+'">+</a>'
+  +(n>1?'<div class="uqnav"><button type="button" data-e="rodykle" data-u="-1" aria-label="'+esc(T.uq_prev)+'">'+CHEV.l+'</button><span>'+(k+1)+' / '+n+'</span><button type="button" data-e="rodykle" data-u="+1" aria-label="'+esc(T.uq_next)+'">'+CHEV.r+'</button></div>':'')
+  +'</div><a class="hotc" data-e="preke" data-pid="'+p.id+'" data-pos="'+(k+1)+'" href="'+esc(p.u)+'"><span class="im">'+img(p,'(max-width:760px) 30vw, 200px')+'</span><span class="tx"><span class="hko"><i lang="ja">一点物</i>'+T.hko+'</span>'
+  +'<h3>'+esc(nm)+'</h3><span class="lat">'+x[4]+'</span><span class="pr2">'+price(p.p)+'</span><span class="lnk">'+T.uq_see+' '+ARR+'</span></span></a></div>';}
+function uqThumbs(S,L,X){var n=L.length,k=((S.u%n)+n)%n;return L.map(function(x,i){var p=X.byId[x[0]];
+ return'<button type="button" class="uqt'+(i===k?' on':'')+'" data-e="miniatiura" data-u="'+i+'" aria-label="'+esc(tpl(T.uq_show,{nm:T.uqn[x[3]][0]}))+'"'+(i===k?' aria-current="true"':'')+'><span class="im">'+img(p,'172px')+'</span>'
+  +'<span class="tx"><b>'+esc(T.uqn[x[3]][1])+'</b><span>'+price(p.p)+'</span></span></button>';}).join('');}
+function bUnique(S,X,used){var L=uqList(X);if(!L.length)return'';L.forEach(function(x){used[x[0]]=1;});
+ return sec('vienetiniai','paper uqs',hd('uq',T.uq[0],'<span class="vD">'+T.uq[1]+'</span><span class="vM">'+T.uq[2]+'</span>')
+  +'<div class="icj"><span class="icjk" lang="ja">一期一会</span><span class="icjt">'+T.icj+'</span></div>'
+  +'<div class="uqx" data-l="hp_vienetiniai" data-ids="'+L.map(function(x){return x[0];}).join(',')+'">'+uqHot(S,X,L)+(L.length>1?'<div class="uqtr hsx">'+uqThumbs(S,L,X)+'</div>':'')+'</div><p class="hotn">'+T.uq_note+'</p>','1');}
+function bNew(S,X,used){var seen={},list=[];
+ X.trees.slice().sort(function(a,b){return b.t-a.t;}).forEach(function(p){if(list.length>=4||used[p.id]||inCat(p,'komp'))return;var sp=species(p.n);if(seen[sp])return;seen[sp]=1;list.push({p:p,ch:autoChips(p,RULES_NEW)});});
+ if(list.length<2)return'';list.forEach(function(x){used[x.p.id]=1;});
+ return sec('naujienos','plh',hd('new',T.new[0],T.new[1],lnk(T.all_trees,u('visi'),'vD'))+row(list,'',function(){return T.b_new;},'hp_naujienos')+lnk(T.all_trees,u('visi'),'vM'),'');}
+function bTrust(S){var steps=T.steps.map(function(s){return'<div class="dlvs"><span class="ic">'+ICON[s[0]]+'</span><h3>'+s[1]+'</h3><p>'+tpl(s[2],{free:price(CFG.free)})+'</p></div>';}).join('');
+ var R=CFG.rev,qs=R.map(function(r,i){return'<blockquote class="q'+(i>=3?' qh':'')+'"><p>'+esc(r.t)+'</p><footer>'+esc(r.a)+'<span>★★★★★</span></footer></blockquote>';}).join('');
+ var nav=R.length>1?'<div class="rvwn"'+(R.length<=3?' style="display:none"':'')+'><button type="button" data-e="rodykle" data-q="-1" aria-label="'+esc(T.rv_prev)+'">'+CHEV.l+'</button><span>'+tpl(T.rv_n[0],{a:1,b:Math.min(3,R.length),n:R.length})+'</span><button type="button" data-e="rodykle" data-q="+1" aria-label="'+esc(T.rv_next)+'">'+CHEV.r+'</button></div>':'';
+ return sec('pasitikejimas','sand',hd('trust',T.trust,null,null,true)+'<div class="dlv">'+steps+'</div>'+(T.dlvn?'<p class="dlvn">'+T.dlvn+'</p>':'')
+  +'<div class="rvw'+(R.length<=3?' rv3':'')+'"><div class="rvwh"><h3>'+T.rv+'</h3>'+nav+'</div><div class="qs">'+qs+'</div></div>','');}
+function bSale(S,X,used){var all=X.all.filter(function(p){return p.w>0;}),fresh=all.filter(function(p){return!used[p.id];}),list=fresh.concat(all.filter(function(p){return used[p.id];})).slice(0,4);
+ if(!list.length)return'';list=list.map(function(p){used[p.id]=1;return{p:p,ch:[]};});
+ return sec('akcijos','plh',hd('sale',T.sale[0],T.sale[1],lnk(T.all_trees,u('visi'),'vD'))+row(list,'',function(x){return pct(Math.round((x.p.w-x.p.p)/x.p.w*100));},'hp_akcijos')+lnk(T.all_trees,u('visi'),'vM'),'');}
+function bBlog(S,X){var k=season(S),keys=[CFG.art[k],CFG.art.choose,CFG.art.care];
+ var cs=keys.map(function(id,i){var a=CFG.blog[id];if(!a)return'';
+  return'<div class="jrc"><a class="im" draggable="false" data-e="straipsnis" href="'+esc(a.url)+'"><img src="'+esc(a.img)+'"'+(a.img2?' srcset="'+esc(a.img)+' 400w, '+esc(a.img2)+' 800w" sizes="(max-width:760px) 80vw, 370px"':'')+' alt="" loading="lazy" decoding="async" draggable="false" width="800" height="450">'
+   +(i===0?'<span class="sznb">'+T.b_season+'</span>':'')+'</a><span class="meta">'+T.bcat[a.cat]+' <span>'+tpl(T.bmeta,{m:a.min})+'</span></span><h3>'+esc(a.title)+'</h3><p>'+esc(a.text)+'</p>'+lnk(T.read,a.url,'','straipsnis')+'</div>';}).join('');
+ var more=tpl(T.blog[2],{n:X.blogN});
+ return sec('patarimai','paper plh',hd('blog',T.blog[0],T.blog[1],lnk(more,u('pat'),'vD'))+'<div class="jr hsx">'+cs+'</div>'+lnk(more,u('pat'),'vM'),k,CFG.anchor.prune);}
+function ranges(X){var R=T.ranges,li='';['fik','pus','klev','azal'].forEach(function(k){var s=stat(X,k);if(s.n)li+='<li><span>'+R[k]+'</span><b>'+(s.n>1&&s.max>s.min?price(s.min).replace(/\u00a0\S+$/,'')+'–'+price(s.max):price(s.min))+'</b></li>';});
+ return li?'<p class="fqt">'+R.t+'</p><ul class="fqp">'+li+'</ul>':'';}
+function bFaq(S,X){var st=stat(X,'trees'),v={min:price(st.min),max:price(st.max),free:price(CFG.free),arr:ARR,ranges:ranges(X)};
+ var it=T.faqs.map(function(f,k){var a=f[1].replace(/\{u:([a-z]+)\}/g,function(m,x){return esc(u(x));});
+  return'<details'+(k===2?' id="'+CFG.anchor.price+'"':'')+'><summary data-e="klausimas" data-k="'+(k+1)+'"><i>'+KANJI[k]+'</i>'+f[0]+'</summary><div class="ans">'+tpl(a,v)+'</div></details>';});
+ if(it.length>4)it=it.slice(0,4).concat(['<details class="faqm" open><summary data-e="daugiau">'+tpl(T.faq_more,{n:it.length-4})+'</summary>'+it.slice(4).join('')+'</details>']);
+ return sec('klausimai','sand plh',hd('faq',T.faq[0],T.faq[1])+'<div class="faq">'+it.join('')+'</div>','');}
+function asanoha(){var s=56,h=s*Math.sqrt(3),H=h/2,L=[[[0,0],[s,0]],[[-s/2,H],[3*s/2,H]],[[0,h],[s,h]],[[0,0],[s/2,H]],[[s,0],[s/2,H]],[[s/2,H],[0,h]],[[s/2,H],[s,h]]];
+ [[[0,0],[s,0],[s/2,H]],[[0,h],[s,h],[s/2,H]],[[0,0],[s/2,H],[-s/2,H]],[[s,0],[3*s/2,H],[s/2,H]],[[-s/2,H],[s/2,H],[0,h]],[[s/2,H],[3*s/2,H],[s,h]]].forEach(function(t){
+  var c=[(t[0][0]+t[1][0]+t[2][0])/3,(t[0][1]+t[1][1]+t[2][1])/3];t.forEach(function(q){L.push([c,q]);});});
+ var d=L.map(function(l){return'M'+l[0][0].toFixed(2)+' '+l[0][1].toFixed(2)+'L'+l[1][0].toFixed(2)+' '+l[1][1].toFixed(2);}).join('');
+ return'<svg class="asa" aria-hidden="true" focusable="false"><defs><pattern id="mbhp-asa" width="'+s+'" height="'+h.toFixed(4)+'" patternUnits="userSpaceOnUse"><path d="'+d+'" fill="none" stroke="#c69a4f" stroke-opacity=".055" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#mbhp-asa)"/></svg>';}
+function bEnd(S,X){var st=stat(X,'trees');
+ var ch=['kamb','lauko','prad','jap','zyd','iki'].map(function(k){var c=CFG.cats[k],n=stat(X,k).n;return c&&n?'<a data-e="kategorija" href="'+esc(c.url)+'">'+esc(T.cs[k])+' <b>'+n+'</b></a>':'';}).join('');
+ var nl=CFG.nl?'<div class="cnw"'+(T.nl[3]?' style="--nlb:\''+esc(T.nl[3]).replace(/'/g,'')+'\'"':'')+'><span class="ey2">'+T.nl[0]+'</span><h3>'+T.nl[1]+'</h3><p>'+T.nl[2]+'</p><div class="cnwf"><div id="omnisend-embedded-v2-'+CFG.nl+'"></div></div></div>':'';
+ return'<section class="cta3'+(nl?'':' solo')+'" data-b="pabaiga">'+asanoha()+'<div class="w"><div class="ctx"><span class="ey2">'+T.end[0]+'</span><h2 class="h2">'+tpl(T.end[1],{n:st.n,trees:plw(st.n,T.trees)})+'</h2>'
+  +'<p>'+tpl(T.end[2],{min:price(st.min)})+'</p><div class="cchips">'+ch+'</div><a class="btn" data-e="mygtukas" href="'+esc(u('visi'))+'">'+T.end[3]+' '+ARR+'</a></div>'+nl+'</div></section>';}
+/* ------------------------------------------------------------ visas puslapis */
+var ASSETS='';function A(f){return ASSETS+f;}
+function state(now,Q,extra){var p=partsOf(now),S={Q:Q||{},y:p.y,m:p.m,today:U(p.y,p.m,p.d),fa:0,fb:0,fc:0,u:0,cart:null,cut:CFG.cut};
+ for(var k in extra)S[k]=extra[k];S.dlv=addWork(S.today,S.cut);return S;}
+function blocks(S,X){var used={};var out=[['pazadai',bProm(S)],['kategorijos',bCats(S,X)],['sezonas',bSeason(S,X,used)],['parinkiklis',bFinder(S,X)],['proga',bOcc(S,X,used)],
+ ['vienetiniai',bUnique(S,X,used)],['naujienos',bNew(S,X,used)],['pasitikejimas',bTrust(S)],['akcijos',bSale(S,X,used)],['patarimai',bBlog(S,X)],['klausimai',bFaq(S,X)],['pabaiga',bEnd(S,X)]];
+ return out.filter(function(b){return!!b[1];}).map(function(b){return[b[0],b[1].replace(/^<section /,'<section data-h="'+hash(b[1])+'" ')];});}
+function page(S,X){return blocks(S,X).map(function(b){return b[1];}).join('');}
+var API={norm:norm,index:index,state:state,page:page,blocks:blocks,price:price,fmtD:fmtD,occasion:occasion,season:season,setAssets:function(a){ASSETS=a;},CFG:CFG};
+if(typeof module!=='undefined'&&module.exports){module.exports=API;return;}
+/* ============================================================ naršyklė */
+var W=G,D=W.document;if(!D||W.__mbhpHome)return;W.__mbhpHome=1;
+var H=D.documentElement,cs=D.currentScript,Q={};location.search.replace(/[?&]([^=&]+)=([^&]*)/g,function(m,k,v){try{Q[k]=decodeURIComponent(v.replace(/\+/g,' ')).toLowerCase();}catch(e){Q[k]=v;}});
+function ss(k,v){try{if(v===undefined)return W.sessionStorage.getItem(k);if(v===null)W.sessionStorage.removeItem(k);else W.sessionStorage.setItem(k,v);}catch(e){}return null;}
+function ls(k,v){try{if(v===undefined)return W.localStorage.getItem(k);if(v===null)W.localStorage.removeItem(k);else W.localStorage.setItem(k,v);}catch(e){}return null;}
+if(Q.pradinis==='1'||Q.pradinis==='a2'||Q.pradinis==='b')ss('mbhp-test','1');else if(Q.pradinis==='0')ss('mbhp-test',null);
+if(Q.mbdebug==='1')ss('mbhp-dbg','1');else if(Q.mbdebug==='0')ss('mbhp-dbg',null);
+var TEST=ss('mbhp-test')==='1'||!!W.MBHP_FORCE,DBG=ss('mbhp-dbg')==='1'||(TEST&&!W.MBHP_FORCE);
+var SRC=(cs&&cs.src)||'',BASE=(cs&&cs.getAttribute('data-assets'))||(W.MBHP_FORCE&&W.MBHP_FORCE.assets)||SRC.replace(/[^\/]*$/,'')+'pradinis/';
+ASSETS=BASE.slice(-1)==='/'?BASE:BASE+'/';
+var CSS_URL=(cs&&cs.getAttribute('data-css'))||(W.MBHP_FORCE&&W.MBHP_FORCE.css)||SRC.replace(/[^\/]*$/,'')+'manobonsai-pradinis-v1.css';
+function isHome(){var p=location.pathname.replace(/\/+$/,'');return p===''||p==='/index.html';}
+/* ---------- now (peržiūrai: ?data=2027-05-01) */
+function now(){var d=new Date();if(Q.data&&/^\d{4}-\d{2}-\d{2}$/.test(Q.data)){var a=Q.data.split('-');d=new Date(Date.UTC(+a[0],+a[1]-1,+a[2],10));}return d;}
+/* ---------- GA4 (per svetainės gtag; tik jei lankytojas sutiko – taip pat, kaip visas GA4) */
+var LOG=W.__mbhpLog=[];
+function gaIds(){var d=W.dataLayer||[],o=[];for(var i=0;i<d.length;i++){var a=d[i];if(a&&a[0]==='config'&&typeof a[1]==='string'&&a[1].indexOf('G-')===0&&o.indexOf(a[1])<0)o.push(a[1]);}return o;}
+var GQ={ids:null,q:[],n:0};
+function whenGa(){if(GQ.ids)return;var ids=gaIds();if(typeof W.gtag==='function'&&ids.length){GQ.ids=ids;var q=GQ.q;GQ.q=[];q.forEach(function(x){send(x[0],x[1]);});}else if(GQ.n++<120)setTimeout(whenGa,250);}
+function heroV(){if(TEST){var h=ss('mbl-hero');return h==='a2'?'A2':h==='b'?'B':null;}var v=ls('mbHeroAB');return v==='A2'||v==='B'?v:null;}
+function send(name,p){p.send_to=GQ.ids.length>1?GQ.ids:GQ.ids[0];try{W.gtag('event',name,p);}catch(e){}}
+function ev(name,p){p=p||{};var v=heroV();if(v)p.hero_variant=v;p.hp_version='v11';if(DBG)p.debug_mode=true;
+ LOG.push([name,JSON.parse(JSON.stringify(p))]);if(LOG.length>200)LOG.shift();if(DBG&&W.console)console.info('[mbhp]',name,p);
+ if(GQ.ids)send(name,p);else{GQ.q.push([name,p]);whenGa();}}
+var CUR=C==='pl'?'PLN':'EUR';
+function itemsOf(el,X){var out=[];if(!X)return out;
+ if(el.hasAttribute('data-ids'))return el.getAttribute('data-ids').split(',').map(function(id,i){var p=X.byId[id];return p?{item_id:String(p.id),item_name:p.n,price:p.p,index:i+1,quantity:1}:null;}).filter(Boolean);[].forEach.call(el.querySelectorAll('[data-pid]'),function(a){var p=X.byId[a.getAttribute('data-pid')];if(!p||a.offsetParent===null&&!a.closest('.uqx'))return;
+ out.push({item_id:String(p.id),item_name:p.n,price:p.p,index:+a.getAttribute('data-pos')||out.length+1,quantity:1});});return out;}
+/* ---------- duomenys iš Ecwid (viešas tik skaitymo raktas) */
+var FIELDS='total,items(id,name,price,compareToPrice,url,thumbnailUrl,hdThumbnailUrl,categoryIds,createTimestamp,quantity,unlimited)';
+function api(path,q){var url='https://app.ecwid.com/api/v3/'+CFG.store+'/'+path+'?token='+CFG.token+'&'+q;var ctl=W.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort();},9000);
+ return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('api '+r.status);return r.json();});}
+function getData(cb){var KEY='mbhp-data-'+C+'-'+VER,c=null;try{c=JSON.parse(ss(KEY)||'null');}catch(e){}
+ if(c&&c.ts&&Date.now()-c.ts<6e5&&!Q.data)return cb(c.d);if(!W.fetch)return cb(null);
+ var trees=[],R={};
+ function page(off){return api('products','category='+CAT.trees+'&includeProductsFromSubcategories=true&inStock=true&enabled=true&sortBy=DEFINED_BY_STORE_OWNER&limit=100&offset='+off+'&responseFields='+encodeURIComponent(FIELDS))
+  .then(function(j){trees=trees.concat(j.items||[]);if(j.total>off+100&&off<400)return page(off+100);});}
+ Promise.all([page(0),
+  api('products','category='+CAT.komp+'&inStock=true&enabled=true&sortBy=DEFINED_BY_STORE_OWNER&limit=100&responseFields='+encodeURIComponent(FIELDS)).then(function(j){R.sets=j.items||[];}),
+  CFG.extra.length?api('products','productId='+CFG.extra.join(',')+'&inStock=true&enabled=true&limit=100&responseFields='+encodeURIComponent(FIELDS)).then(function(j){R.extra=j.items||[];}):0,
+  api('categories','parent='+CAT.blog+'&limit=1&responseFields=total').then(function(j){R.blogN=j.total;},function(){})
+ ]).then(function(){R.trees=trees;if(!trees.length)throw new Error('no trees');ss(KEY,JSON.stringify({ts:Date.now(),d:R}));cb(R);}).catch(function(e){if(DBG&&W.console)console.warn('[mbhp] duomenys',e);cb(null);});}
+/* ---------- akcijų failas (tas pats kaip hero): pristatymo dienos, nemokamo pristatymo riba, siuntimo pertrauka */
+function promoFile(cb){if(Q.akcijos==='0'||!W.fetch)return cb();var dn=false,f=function(){if(!dn){dn=true;cb();}};setTimeout(f,2500);
+ fetch(Q.akcijos||'https://raw.githubusercontent.com/DarkMoinar/manobonsai-meniu/main/hero-akcijos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+  var c=j&&j[C];if(c){var pd=parseInt(c.pristatymas_dienomis,10);if(pd>=0&&pd<=30)CFG.cut=pd;var fn=+c.nemokamas_nuo;if(fn>=0&&fn<100000)CFG.free=fn;
+   if(c.siuntimo_pertrauka&&c.siuntimo_pertrauka.nuo&&c.siuntimo_pertrauka.iki){var a=c.siuntimo_pertrauka.nuo.split('-'),b=c.siuntimo_pertrauka.iki.split('-');CFG.pause=[[U(+a[0],a[1]-1,+a[2]),U(+b[0],b[1]-1,+b[2])]];HOLC={};}}
+  f();}).catch(f);}
+/* ---------- krepšelis (tik skaitoma): kiek liko iki nemokamo pristatymo */
+function cart(cb){var E=W.Ecwid;if(!(CFG.free>0)||!E||!E.Cart||!E.Cart.get)return cb(null);
+ try{E.Cart.get(function(c){if(!c||!c.productsQuantity)return cb(null);var sum=0;(c.items||[]).forEach(function(it){sum+=(+(it.product&&it.product.price)||0)*(+it.quantity||0);});
+  if(E.Cart.calculateTotal)E.Cart.calculateTotal(function(o){cb({sum:o&&o.subtotal>0?+o.subtotal:sum});});else cb({sum:sum});});}catch(e){cb(null);}}
+/* ---------- piešimas į puslapį */
+var ROOT=null,S=null,X=null,LOOK=[];
+function ph(){return!!ROOT&&ROOT.getBoundingClientRect().width<=760;}
+function hydrate(){if(!ROOT||!ROOT.isConnected||!X)return;var B=blocks(S,X),have={},kids=[].slice.call(ROOT.children);
+ kids.forEach(function(el){var b=el.getAttribute('data-b');if(b)have[b]=el;});
+ var prev=null;B.forEach(function(b){var name=b[0],h=/data-h="([^"]+)"/.exec(b[1])[1],el=have[name];delete have[name];
+  if(el&&el.getAttribute('data-h')===h){prev=el;return;}
+  var t=D.createElement('div');t.innerHTML=b[1];var nu=t.firstElementChild;
+  if(name==='pabaiga'&&el){var old=el.querySelector('.cnwf'),slot=nu.querySelector('.cnwf');if(old&&slot)slot.parentNode.replaceChild(old,slot);}
+  if(el)ROOT.replaceChild(nu,el);else if(prev&&prev.nextSibling)ROOT.insertBefore(nu,prev.nextSibling);else if(prev)ROOT.appendChild(nu);else ROOT.insertBefore(nu,ROOT.firstChild);
+  prev=nu;});
+ for(var k in have)if(have[k].parentNode===ROOT)ROOT.removeChild(have[k]);
+ layout();observe();}
+function layout(){if(!ROOT)return;var P=ph();
+ var faq=ROOT.querySelector('[data-b="klausimai"]');if(faq&&faq.getAttribute('data-m')!==String(P)){faq.setAttribute('data-m',String(P));var m=faq.querySelector('.faqm'),f=faq.querySelector('.faq>details');
+  if(m){if(P)m.removeAttribute('open');else m.setAttribute('open','');}}
+ revs(0);openHash();}
+function revs(step){var b=ROOT&&ROOT.querySelector('[data-b="pasitikejimas"]');if(!b)return;var qs=b.querySelectorAll('.q'),n=qs.length,per=ph()?1:3,P=Math.max(1,n-per+1);
+ S.q=((S.q||0)+step+P)%P;[].forEach.call(qs,function(q,i){q.classList.toggle('qh',i<S.q||i>=S.q+per);});var box=b.querySelector('.qs');if(box)box.setAttribute('data-p',S.q);
+ var sp=b.querySelector('.rvwn span'),nav=b.querySelector('.rvwn');if(sp)sp.textContent=per>1?tpl(T.rv_n[0],{a:S.q+1,b:Math.min(n,S.q+per),n:n}):tpl(T.rv_n[1],{a:S.q+1,n:n});
+ if(nav)nav.style.display=n>per?'':'none';}
+function openHash(){var h=(location.hash||'').slice(1);if(!h||!ROOT)return;
+ /* genėjimo schema perkelta į straipsnį: senos nuorodos …/#kaip-geneti (footeris, /verslui) veda tiesiai į tą straipsnio dalį */
+ if(h===CFG.anchor.prune&&CFG.url.prune&&isHome()){location.replace(CFG.url.prune+(location.search||'')+'#'+h);return;}
+ var el=null;try{el=ROOT.querySelector('#'+h.replace(/[^a-z0-9_-]/gi,''));}catch(e){}
+ if(el&&el.tagName==='DETAILS'&&!el.open){el.open=true;var m=el.closest('.faqm');if(m)m.open=true;}}
+/* ---------- paspaudimai */
+var LAST=null;
+function blockOf(el){var b=el.closest('[data-b]');return b&&ROOT.contains(b)?b:null;}
+function onClick(e){var t=e.target.closest('a,button,summary');if(!t||!ROOT.contains(t))return;var b=blockOf(t);if(!b)return;
+ var name=b.getAttribute('data-b'),st=b.getAttribute('data-s')||'',el=t.getAttribute('data-e')||(t.tagName==='A'?'nuoroda':'mygtukas'),p={block_id:name,block_state:st,element:el};
+ if(t.tagName==='A'){p.link_url=t.href;}
+ var pid=t.getAttribute('data-pid');if(pid){p.item_id=pid;p.position=+t.getAttribute('data-pos')||0;}
+ if(t.hasAttribute('data-f')){var f=t.getAttribute('data-f').split(':'),qi=+f[0],oi=+f[1];if(qi===0)S.fa=oi;else if(qi===1)S.fb=oi;else S.fc=oi;
+  [].forEach.call(b.querySelectorAll('[data-f^="'+qi+':"]'),function(x){var on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));});
+  p.answer=(qi+1)+':'+(oi+1);p.result=fIndex(S)+'-'+S.fc;
+  if(X){var r=b.querySelector('.fndr'),fr=r.querySelector('.fres'),prev=fr&&fr.getAttribute('data-r');r.innerHTML=finderRes(S,X);if(p.result!==prev)watchList(r.querySelector('[data-l]'));}}
+ if(t.hasAttribute('data-u')&&X){var v=t.getAttribute('data-u'),L=uqList(X);S.u=v==='-1'?S.u-1:v==='+1'?S.u+1:+v;var hot=b.querySelector('.hot'),tr=b.querySelector('.uqtr');
+  var tmp=D.createElement('div');tmp.innerHTML=uqHot(S,X,L);hot.parentNode.replaceChild(tmp.firstElementChild,hot);if(tr)tr.innerHTML=uqThumbs(S,L,X);
+  var k=((S.u%L.length)+L.length)%L.length;b.setAttribute('data-s',String(k+1));p.block_state=String(k+1);
+  var fb=v==='-1'||v==='+1'?b.querySelector('[data-u="'+v+'"]'):b.querySelector('.uqt.on');if(fb)fb.focus({preventScroll:true});}
+ if(t.hasAttribute('data-q')){revs(t.getAttribute('data-q')==='-1'?-1:1);p.position=S.q+1;}
+ if(t.tagName==='SUMMARY'){var d=t.parentNode;if(name==='klausimai')b.__touched=true;if(d.open)return;p.position=+t.getAttribute('data-k')||0;}
+ ev('hp_block_click',p);
+ if(pid&&X&&X.byId[pid]){var pr=X.byId[pid],lid='hp_'+name;ev('select_item',{item_list_id:lid,item_list_name:'Pagrindinis: '+name,currency:CUR,items:[{item_id:String(pr.id),item_name:pr.n,price:pr.p,index:p.position||1,item_list_id:lid,item_list_name:'Pagrindinis: '+name,quantity:1}]});}
+ if(t.tagName==='A'||pid){LAST={b:name,s:p.block_state,e:el,i:pid||'',t:Date.now(),v:heroV()||''};ls('mbhp-last',JSON.stringify(LAST));}}
+/* ---------- DUK: sklandus atidarymas ir uždarymas (aukštis + permatomumas); be animacijos, jei naršyklė jų nepalaiko arba naudotojas nenori judesio */
+function faqAnim(e){var s=e.target&&e.target.closest?e.target.closest('summary'):null;if(!s||!ROOT||!ROOT.contains(s))return;var d=s.parentNode;
+ if(!d||d.tagName!=='DETAILS'||!d.closest('[data-b="klausimai"]')||!d.animate)return;if(W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ e.preventDefault();if(d.__an){d.__an.cancel();d.__an=null;}var kids=[].filter.call(d.children,function(c){return c!==s;}),open=!d.open||d.classList.contains('is-closing');
+ d.classList.remove('is-closing');var h0=d.offsetHeight,h1;
+ if(open){d.open=true;h1=d.offsetHeight;}else{d.open=false;h1=d.offsetHeight;d.open=true;d.classList.add('is-closing');}
+ d.style.overflow='hidden';var dur=open?340:260,ease='cubic-bezier(.2,.7,.2,1)';
+ var an=d.animate([{height:h0+'px'},{height:h1+'px'}],{duration:dur,easing:ease});d.__an=an;
+ kids.forEach(function(k){if(k.animate)k.animate(open?[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0}],{duration:dur,easing:ease});});
+ an.onfinish=function(){d.__an=null;d.style.overflow='';if(!open){d.classList.remove('is-closing');d.open=false;}};
+ an.oncancel=function(){d.style.overflow='';};}
+/* ---------- matomumas: blokas ≥ pusės arba ≥ pusės ekrano bent 1 s; prekių juosta – taip pat */
+var IO=null,SEEN={},LSEEN={};
+function visible(en){var vh=W.innerHeight||D.documentElement.clientHeight;return en.isIntersecting&&(en.intersectionRatio>=.5||en.intersectionRect.height>=vh*.5);}
+function observe(){if(!ROOT||!W.IntersectionObserver)return;if(!IO)IO=new IntersectionObserver(function(es){es.forEach(function(en){var el=en.target;
+  if(visible(en)){if(!el.__t)el.__t=setTimeout(function(){el.__t=0;fire(el);},1000);}else if(el.__t){clearTimeout(el.__t);el.__t=0;}});},{threshold:[0,.25,.5,.75,1]});
+ [].forEach.call(ROOT.querySelectorAll('[data-b],[data-l]'),function(el){if(!el.__o){el.__o=1;IO.observe(el);}});}
+function fire(el){if(!ROOT||!ROOT.contains(el))return;if(el.hasAttribute('data-b')){var b=el.getAttribute('data-b');if(SEEN[b])return;SEEN[b]=1;ev('hp_block_view',{block_id:b,block_state:el.getAttribute('data-s')||''});}
+ else{var key=el.getAttribute('data-l')+'|'+(el.closest('.fres')?el.closest('.fres').getAttribute('data-r'):'');if(LSEEN[key])return;LSEEN[key]=1;var bl=el.closest('[data-b]').getAttribute('data-b'),items=itemsOf(el,X);
+  if(items.length)ev('view_item_list',{item_list_id:'hp_'+bl,item_list_name:'Pagrindinis: '+bl,currency:CUR,items:items});}}
+function watchList(el){if(el&&IO&&!el.__o){el.__o=1;IO.observe(el);}}
+/* ---------- įjungimas */
+var MO=null,started=false;
+function css(){if(D.getElementById('mbhp-css'))return;var l=D.createElement('link');l.id='mbhp-css';l.rel='stylesheet';l.href=CSS_URL;(D.head||H).appendChild(l);}
+function fonts(){if(D.getElementById('mbhp-fonts')||!CFG.fonts)return;var l=D.createElement('link');l.id='mbhp-fonts';l.rel='stylesheet';l.href=CFG.fonts;(D.head||H).appendChild(l);}
+function preview(R){if(!TEST||!isHome()||!R)return null;var host=D.getElementById('tile-'+CFG.heroTile)||(D.getElementById('mb2-hero')&&D.getElementById('mb2-hero').closest('[id^="tile-"]'));
+ if(!host||!host.parentNode)return null;var st=D.getElementById('mbhp-test-css');
+ if(!st){st=D.createElement('style');st.id='mbhp-test-css';st.textContent=CFG.hide.map(function(c){return'html.mbhp-test .ins-tile--'+c;}).concat(CFG.hideCode.map(function(c){return'html.mbhp-test #tile-custom-code-'+c;})).join(',')+'{display:none!important}';(D.head||H).appendChild(st);}
+ H.classList.add('mbhp-test');var el=D.createElement('div');el.id='mbhp-home';el.className='mbhp';el.setAttribute('data-preview','1');host.parentNode.insertBefore(el,host.nextSibling);
+ el.innerHTML=page(state(now(),Q,{}),index(R));
+ return el;}
+/* naujienlaiškis: esama Omnisend forma (įterpiama) rodoma mūsų kortelėje. Jei Omnisend ją jau nupiešė senajame bloke – perkeliama; jei piešia į mūsų vietą – paliekama. */
+var NLT=0;function nlAdopt(){if(!CFG.nl||!ROOT)return true;var slot=ROOT.querySelector('.cnwf');if(!slot)return true;var id='omnisend-embedded-v2-'+CFG.nl,all=D.querySelectorAll('[id="'+id+'"]'),mine=null,other=null;
+ for(var i=0;i<all.length;i++){if(slot.contains(all[i]))mine=all[i];else if(!ROOT.contains(all[i]))other=all[i];}
+ if(mine&&mine.childElementCount)return true;if(other&&other.childElementCount){if(mine)mine.parentNode.removeChild(mine);slot.appendChild(other);return true;}
+ if(!mine&&!other){var d=D.createElement('div');d.id=id;slot.appendChild(d);}return false;}
+function nlWatch(){if(!CFG.nl||NLT)return;var n=0;NLT=setInterval(function(){if(nlAdopt()||++n>60){clearInterval(NLT);NLT=0;}},700);nlAdopt();}
+var PV=0;
+function mount(){if(!isHome()){off();return false;}var r=D.getElementById('mbhp-home');
+ if(!r){if(TEST&&!PV){PV=1;css();fonts();promoFile(function(){getData(function(R){PV=R?2:0;if(R&&!D.getElementById('mbhp-home')){preview(R);mount();}});});}return false;}
+ H.classList.add('mbhp-on');if(r===ROOT&&r.__mbhp)return true;ROOT=r;r.__mbhp=1;css();fonts();SEEN={};LSEEN={};
+ S=state(now(),Q,{q:0});X=null;
+ r.addEventListener('click',onClick,true);r.addEventListener('click',faqAnim,false);
+ r.addEventListener('toggle',function(e){var d=e.target;if(d&&d.tagName==='DETAILS'&&d.closest('[data-b="klausimai"]'))d.closest('[data-b]').__touched=true;},true);
+ if(W.ResizeObserver){var ro=new ResizeObserver(function(){if(r.__w!==ph()){r.__w=ph();layout();}});ro.observe(r);}else W.addEventListener('resize',layout);
+ W.addEventListener('hashchange',openHash);
+ layout();observe();nlWatch();
+ promoFile(function(){S=state(now(),Q,{q:S.q,fa:S.fa,fb:S.fb,fc:S.fc,u:S.u,cart:S.cart});hydrate();
+  getData(function(R){if(R){X=index(R);hydrate();}
+   if(!X)return;cart(function(c){if(c){S.cart=c;hydrate();}});
+   var E=W.Ecwid;if(E&&E.OnCartChanged&&E.OnCartChanged.add)try{E.OnCartChanged.add(function(){cart(function(c){S.cart=c;hydrate();});});}catch(x){}});});
+ return true;}
+function off(){H.classList.remove('mbhp-on');H.classList.remove('mbhp-test');}
+W.mbhpMount=mount;
+MO=new MutationObserver(function(){if(MO.p)return;MO.p=1;(W.requestAnimationFrame||setTimeout)(function(){MO.p=0;if(ROOT&&!ROOT.isConnected){ROOT=null;off();}if(isHome()&&!ROOT)mount();else if(!isHome())off();});});
+function start(){if(started)return;started=true;mount();MO.observe(H,{childList:true,subtree:true});}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
+}(typeof window!=='undefined'?window:this);
