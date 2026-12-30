@@ -1,0 +1,70 @@
+{
+ "smoke": [
+  {
+   "file": "smoke-1.webp",
+   "w": 100,
+   "h": 520,
+   "bytes": 8054
+  },
+  {
+   "file": "smoke-2.webp",
+   "w": 97,
+   "h": 520,
+   "bytes": 8286
+  },
+  {
+   "file": "smoke-3.webp",
+   "w": 115,
+   "h": 520,
+   "bytes": 8704
+  },
+  {
+   "file": "smoke-4.webp",
+   "w": 108,
+   "h": 520,
+   "bytes": 8320
+  }
+ ],
+ "mist": {
+  "file": "mist.webp",
+  "w": 1100,
+  "h": 346,
+  "bytes": 83282
+ },
+ "gold": {
+  "file": "gold.webp",
+  "w": 1152,
+  "h": 768,
+  "bytes": 68238
+ },
+ "rays": {
+  "file": "rays.webp",
+  "w": 1024,
+  "h": 683,
+  "bytes": 179216
+ },
+ "shadows": {
+  "file": "shadows.webp",
+  "w": 1024,
+  "h": 683,
+  "bytes": 85748
+ },
+ "petals": {
+  "file": "petals.webp",
+  "cells": 8,
+  "cell": 128,
+  "bytes": 27626
+ },
+ "beech": {
+  "file": "beech.webp",
+  "cells": 8,
+  "cell": 128,
+  "bytes": 26326
+ },
+ "maple": {
+  "file": "maple.webp",
+  "cells": 8,
+  "cell": 128,
+  "bytes": 29430
+ }
+}
