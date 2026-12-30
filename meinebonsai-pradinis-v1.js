@@ -223,10 +223,13 @@ function api(path,q){var url='https://app.ecwid.com/api/v3/'+CFG.store+'/'+path+
  return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('api '+r.status);return r.json();});}
 function getData(cb){var KEY='mbhp-data-'+C+'-'+VER,c=null;try{c=JSON.parse(ss(KEY)||'null');}catch(e){}
  if(c&&c.ts&&Date.now()-c.ts<6e5&&!Q.data)return cb(c.d);if(!W.fetch)return cb(null);
- var trees=[],R={};
+ var trees=[],R={},TP={};
  function page(off){return api('products','category='+CAT.trees+'&includeProductsFromSubcategories=true&inStock=true&enabled=true&sortBy=DEFINED_BY_STORE_OWNER&limit=100&offset='+off+'&responseFields='+encodeURIComponent(FIELDS))
-  .then(function(j){trees=trees.concat(j.items||[]);if(j.total>off+100&&off<400)return page(off+100);});}
- Promise.all([page(0),
+  .then(function(j){TP[off]=j.items||[];return j.total||0;});}
+ /* pirmi du medelių puslapiai (iki 200) – vienu metu, kiti (jei jų būtų) – po vieną */
+ var trP=Promise.all([page(0),page(100)]).then(function(t){var tot=t[0],more=function(off){return off<tot&&off<500?page(off).then(function(){return more(off+100);}):0;};return more(200);})
+  .then(function(){for(var o=0;o<500;o+=100)if(TP[o])trees=trees.concat(TP[o]);});
+ Promise.all([trP,
   api('products','category='+CAT.komp+'&inStock=true&enabled=true&sortBy=DEFINED_BY_STORE_OWNER&limit=100&responseFields='+encodeURIComponent(FIELDS)).then(function(j){R.sets=j.items||[];}),
   CFG.extra.length?api('products','productId='+CFG.extra.join(',')+'&inStock=true&enabled=true&limit=100&responseFields='+encodeURIComponent(FIELDS)).then(function(j){R.extra=j.items||[];}):0,
   api('categories','parent='+CAT.blog+'&limit=1&responseFields=total').then(function(j){R.blogN=j.total;},function(){})
@@ -326,10 +329,12 @@ var NLT=0;function nlAdopt(){if(!CFG.nl||!ROOT)return true;var slot=ROOT.querySe
  if(mine&&mine.childElementCount)return true;if(other&&other.childElementCount){if(mine)mine.parentNode.removeChild(mine);slot.appendChild(other);return true;}
  if(!mine&&!other){var d=D.createElement('div');d.id=id;slot.appendChild(d);}return false;}
 function nlWatch(){if(!CFG.nl||NLT)return;var n=0;NLT=setInterval(function(){if(nlAdopt()||++n>60){clearInterval(NLT);NLT=0;}},700);nlAdopt();}
-var PV=0,PVR=null,POP=0,ONCE=0;
+var PV=0,PVR=null,POP=0,ONCE=0,PVF=0,PVT=0;
 W.addEventListener('popstate',function(){POP=Date.now();});try{var NE=W.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(NE&&NE.type==='back_forward')POP=Date.now();}catch(e){}
 function mount(){if(!isHome()){off();return false;}var r=D.getElementById('mbhp-home');
- if(!r){if(TEST){if(PVR)r=preview(PVR);else if(!PV){PV=1;css();fonts();promoFile(function(){getData(function(R){PV=R?2:0;if(R){PVR=R;if(!D.getElementById('mbhp-home')){preview(R);mount();}}});});}}if(!r)return false;}
+ if(!r){if(TEST){if(PVR)r=preview(PVR);else if(!PV&&PVF<2&&Date.now()>=PVT){PV=1;css();fonts();var pd=0,dd=0,R0=null,go=function(){if(!pd||!dd)return;var R=R0;PV=R?2:0;
+   if(R){PVR=R;if(!D.getElementById('mbhp-home')){preview(R);mount();}}else{PVF++;PVT=Date.now()+2500;if(PVF<2)setTimeout(mount,2600);else H.classList.add('mbhp-fb');}};
+  promoFile(function(){pd=1;go();});getData(function(R){R0=R;dd=1;go();});}}if(!r)return false;}
  H.classList.add('mbhp-on');if(r===ROOT&&r.__mbhp)return true;ROOT=r;r.__mbhp=1;css();fonts();SEEN={};LSEEN={};
  S=state(now(),Q,{q:0});X=null;
  r.addEventListener('click',onClick,true);r.addEventListener('click',faqAnim,false);

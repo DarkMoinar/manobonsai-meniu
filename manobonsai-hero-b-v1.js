@@ -237,5 +237,5 @@ mo.observe(D.documentElement,{childList:true,subtree:true});mount();
 MBH.promo(function(a){PROMO=a;if(EL){if(a)promo(EL);occ(EL);ship(EL);}});
 MBH.minPrice(function(){if(EL)MBH.nuo(EL);});
 fetch(BASE+VID+(C==='lt'?'':'.'+C)+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){whenAvif(function(){DATA=j;mount();});})
- .catch(function(){H.classList.remove('hb-on');if(WR.parentNode&&!EL)WR.parentNode.removeChild(WR);});
+ .catch(function(){H.classList.remove('hb-on');H.classList.add('mbhp-fh');if(WR.parentNode&&!EL)WR.parentNode.removeChild(WR);});
 }();
