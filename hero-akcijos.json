@@ -1,0 +1,21 @@
+{
+ "_apie": "Vienas failas visam pagrindiniam puslapiui (hero A2/B ir naujiems blokams). pristatymas_dienomis – per kiek darbo dienų pristatome (data „Gausite iki …“); nemokamas_pristatymas – tekstas hero eilutėje; nemokamas_nuo – nemokamo pristatymo riba skaičiumi (0 = visada nemokamai); siuntimo_pertrauka – nebūtina, pvz. {\"nuo\":\"2027-12-24\",\"iki\":\"2027-12-27\"}; akcijos – akcijų juostelė hero viršuje (tuščia – nerodoma).",
+ "lt": {
+  "pristatymas_dienomis": 3,
+  "nemokamas_pristatymas": "Nemokamas pristatymas nuo 40 €",
+  "nemokamas_nuo": 40,
+  "akcijos": []
+ },
+ "pl": {
+  "pristatymas_dienomis": 6,
+  "nemokamas_pristatymas": "Darmowa dostawa od 180 zł",
+  "nemokamas_nuo": 180,
+  "akcijos": []
+ },
+ "de": {
+  "pristatymas_dienomis": 4,
+  "nemokamas_pristatymas": "Kostenloser Versand",
+  "nemokamas_nuo": 0,
+  "akcijos": []
+ }
+}
