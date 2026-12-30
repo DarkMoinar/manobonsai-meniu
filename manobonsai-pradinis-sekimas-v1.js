@@ -1,7 +1,7 @@
 /* manobonsai-pradinis-sekimas-v1.js – naujo pagrindinio puslapio (V11) pagalbinis failas visoms trims parduotuvėms (manobonsai.lt / mojbonsai.pl / meinebonsai.de).
    Įkeliamas Header'yje su defer. Įprastiems lankytojams ir visiems kitiems puslapiams NIEKO nekeičia: jokių stilių, jokių puslapio pakeitimų, jokių užklausų
    (vienintelė išimtis – 3 p.: tik nuslinkimas iki straipsnio dalies, kai nuorodoje yra tas inkaras).
-   1) PERŽIŪRA (tik pagrindiniame puslapyje, išlieka iki naršyklės skirtuko uždarymo):
+   1) PERŽIŪRA (tik pagrindiniame puslapyje, išlieka iki naršyklės skirtuko uždarymo; kol įsikelia – senų blokų ir juostos nerodo):
         ?pradinis=a2 – naujas puslapis su hero A2      ?pradinis=b – naujas puslapis su hero B      ?pradinis=0 – išjungti, vėl senas puslapis
       Peržiūroje GA4 įvykiai siunčiami su debug_mode (matosi GA4 DebugView).
    2) GA4 hp_block_purchase: jei pirkėjas per paskutines 7 d. spaudė naujo pagrindinio puslapio bloką, po užsakymo siunčiamas įvykis su to bloko pavadinimu.
@@ -21,13 +21,27 @@ var m=/[?&]pradinis=([a-z0-9]+)/i.exec(location.search)||(/[?&]hero=0(&|$)/.test
 if(m){var v=m[1].toLowerCase();if(v==='0'){ss('mbhp-test',null);if(ss('mbl-hero')==='a2'||ss('mbl-hero')==='b')ss('mbl-hero',null);}
  else if(v==='a2'||v==='b'){ss('mbhp-test','1');ss('mbl-hero',v);}}
 function isHome(){var p=location.pathname.replace(/\/+$/,'');return p===''||p==='/index.html';}
+/* peržiūroje: kol naujas puslapis ir hero neįsikėlė – senų blokų, viršutinės juostos ir senojo hero nerodome, kad niekas nemirgėtų ir nešokinėtų.
+   Taikoma TIK peržiūroje (?pradinis=a2|b) ir TIK pagrindiniame puslapyje; po 15 s – bet kuriuo atveju atšaukiama. */
+var HT={lt:'custom-code-CyzRQC',pl:'custom-code-rovSbg',de:'custom-code-qEFDtn'}[C],PRE_T=0;
+function pre(){var H=D.documentElement,on=ss('mbhp-test')==='1'&&isHome();if(!H)return;
+ if(on&&!D.getElementById('mbhp-pre-css')){var st=D.createElement('style');st.id='mbhp-pre-css';
+  st.textContent='html.mbhp-nobar .ins-tile--announcement-bar{display:none!important}html.mbhp-pre:not(.mb2-on):not(.hb-on) section.bz{visibility:hidden!important}html.mbhp-pre:not(.mbhp-test) #tile-'+HT+' ~ [id^="tile-"]{visibility:hidden!important}';
+  (D.head||H).appendChild(st);}
+ if(on){H.classList.add('mbhp-pre');hideBar();clearTimeout(PRE_T);PRE_T=setTimeout(function(){var c=H.classList;if(!c.contains('mbhp-test')||!(c.contains('mb2-on')||c.contains('hb-on')))c.remove('mbhp-pre');},15000);}
+ else{H.classList.remove('mbhp-pre');H.classList.remove('mbhp-nobar');}}
+/* viršutinė juosta peržiūroje paslepiama sklandžiai (užslenka per 0,3 s), kad puslapis nešoktelėtų */
+function hideBar(){var H=D.documentElement,b=D.querySelector('.ins-tile--announcement-bar'),h=b?b.offsetHeight:0;if(H.classList.contains('mbhp-nobar'))return;
+ if(!h||!W.requestAnimationFrame||(W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){H.classList.add('mbhp-nobar');return;}
+ b.style.overflow='hidden';b.style.transition='margin-top .32s cubic-bezier(.2,.7,.2,1)';W.requestAnimationFrame(function(){b.style.marginTop=(-h)+'px';});
+ setTimeout(function(){H.classList.add('mbhp-nobar');b.style.marginTop='';b.style.transition='';b.style.overflow='';},380);}
 function add(src,at){var s=D.createElement('script');s.src=src;s.async=false;for(var k in at)s.setAttribute(k,at[k]);(D.head||D.documentElement).appendChild(s);}
 var done=false;
 function preview(){if(done||ss('mbhp-test')!=='1'||!isHome()||!BASE)return;done=true;var hv=ss('mbl-hero');
  if(hv==='a2'&&!W.__mb2Hero)add(BASE+'manobonsai-hero-a2-v1.js',{'data-assets':BASE+'hero-a2/'});
  if(hv==='b'&&!W.__hbHero)add(BASE+'manobonsai-hero-b-v1.js',{'data-assets':BASE+'hero-b/'});
  if(!W.__mbhpHome)add(BASE+FILE+'-pradinis-v1.js',{'data-assets':BASE+'pradinis/','data-css':BASE+'manobonsai-pradinis-v1.css'});}
-if(ss('mbhp-test')==='1'){preview();W.addEventListener('popstate',preview);var n0=0,t0=setInterval(function(){var E=W.Ecwid;if(E&&E.OnPageLoaded&&E.OnPageLoaded.add){clearInterval(t0);try{E.OnPageLoaded.add(preview);}catch(e){}}else if(++n0>40)clearInterval(t0);},500);}
+if(ss('mbhp-test')==='1'){pre();preview();W.addEventListener('popstate',function(){pre();preview();});var n0=0,t0=setInterval(function(){var E=W.Ecwid;if(E&&E.OnPageLoaded&&E.OnPageLoaded.add){clearInterval(t0);try{E.OnPageLoaded.add(function(){pre();preview();});}catch(e){}}else if(++n0>40)clearInterval(t0);},500);}
 /* ---- 3) straipsnio dalis pagal nuorodą ---- */
 !function(){var id={lt:'kaip-geneti',pl:'przycinanie',de:'schneiden'}[C],P0=location.pathname;if(location.hash!=='#'+id||isHome()||W.__mbAnchor)return;W.__mbAnchor=1;
  var a0=Date.now(),hit=0,stop=false;function quit(){stop=true;}
