@@ -89,7 +89,7 @@ function u(k){return CFG.url[k]||CFG.url.visi;}
 /* ------------------------------------------------------------ blokai */
 function F(s){return(CFG.free>0||!T.f0||!(s in T.f0))?s:T.f0[s];}
 function bProm(S){var cells=T.prom.map(function(c,i){var b=F(c[1]),s=F(c[2]),m=F(c[3]);
-  if(i===0&&S.cart&&CFG.free>0&&T.gap){var gap=CFG.free-S.cart.sum;if(gap>0){b=T.gap[0];s=m=tpl(T.gap[1],{x:price(gap)});}else{b=T.got[0];s=m=tpl(T.got[1],{x:price(S.cart.sum)});}}
+  
   var v={free:price(CFG.free),d:fmtD(S.dlv)};b=tpl(b,v);s=tpl(s,v);m=tpl(m,v);
   return'<div class="pr">'+ICON[c[0]]+'<div><b>'+b+'</b>'+(s===m?'<span>'+s+'</span>':'<span class="vD">'+s+'</span><span class="vM">'+m+'</span>')+'</div></div>';}).join('');
  return'<section class="prom prom2" data-b="pazadai"><div class="w prq">'+cells+'</div></section>';}
@@ -345,8 +345,7 @@ function mount(){if(!isHome()){off();return false;}var r=D.getElementById('mbhp-
  layout();observe();nlWatch();restoreY();
  promoFile(function(){S=state(now(),Q,{q:S.q,fa:S.fa,fb:S.fb,fc:S.fc,u:S.u,cart:S.cart});hydrate();
   getData(function(R){if(R){X=index(R);hydrate();}
-   if(!X)return;cart(function(c){if(c){S.cart=c;hydrate();}});
-   var E=W.Ecwid;if(!W.__mbhpCartHook&&E&&E.OnCartChanged&&E.OnCartChanged.add)try{E.OnCartChanged.add(function(){if(ROOT&&ROOT.isConnected)cart(function(c){S.cart=c;hydrate();});});W.__mbhpCartHook=1;}catch(x){}});});
+   /* krepšelio suma pažadų juostoje nebenaudojama (2026-12-31) */});});
  return true;}
 function off(){H.classList.remove('mbhp-on');H.classList.remove('mbhp-test');}
 /* grįžus mygtuku „atgal“ į pagrindinį – ten pat, kur buvo paspausta (Ecwid puslapį perpiešia, todėl naršyklės atkurta vieta būtų netiksli) */
